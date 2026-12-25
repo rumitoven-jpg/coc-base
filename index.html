@@ -3,571 +3,941 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090e17">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
 <title>COC BASE | Base Collection</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
---bg:#090e17;
---panel:#121d2b;
---panel2:#1b2b3d;
---green:#35df91;
---text:#f4f7fb;
---muted:#91a3b8;
---border:#29394d;
---red:#e65362;
+  --bg:#090909;
+  --panel:#141414;
+  --panel2:#1b1b1b;
+  --red:#e32636;
+  --red2:#ff4050;
+  --text:#f5f5f5;
+  --muted:#999;
+  --border:#303030;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
 }
 button,input,select,textarea{font:inherit}
-button{
-background:var(--panel2);color:white;
-border:1px solid var(--border);
-padding:13px 16px;border-radius:12px;
-cursor:pointer;touch-action:manipulation;
--webkit-tap-highlight-color:transparent
-}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.5}
-.primary{background:var(--green);color:#07150e;border:0;font-weight:800}
-.danger{background:#652b35;border:0}
+button{cursor:pointer}
 header{
-background:#111a27;border-bottom:1px solid var(--border);
-padding:19px;position:sticky;top:0;z-index:10
+  padding:24px 16px;
+  background:linear-gradient(135deg,#250609,#090909 75%);
+  border-bottom:1px solid #451018;
 }
-.head{max-width:1150px;margin:auto}
-.logo{font-size:27px;font-weight:950;color:var(--green)}
-.sub{font-size:10px;color:var(--muted);letter-spacing:3px;margin-top:5px}
-nav{
-display:flex;gap:9px;overflow-x:auto;padding:14px;
-max-width:1150px;margin:auto;
--webkit-overflow-scrolling:touch
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
-nav button{white-space:nowrap;flex-shrink:0}
-nav button.active{background:var(--green);color:#07150e;border-color:var(--green)}
-main{max-width:1150px;margin:auto;padding:18px}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo-icon{
+  width:46px;height:46px;
+  display:grid;place-items:center;
+  background:var(--red);
+  border-radius:13px;
+  font-size:25px;
+  font-weight:900;
+}
+.logo h1{font-size:21px;margin:0}
+.logo p{margin:4px 0 0;color:#aaa;font-size:12px}
+.container{max-width:1100px;margin:auto;padding:20px 15px 50px}
 .hero{
-padding:30px 23px;border-radius:20px;
-background:linear-gradient(130deg,#143a34,#17263a);
-border:1px solid #31574c;margin-bottom:25px
+  padding:26px 20px;
+  border:1px solid #49131b;
+  border-radius:18px;
+  background:linear-gradient(120deg,#26080d,#151010);
+  margin-bottom:20px;
 }
-.hero h1{font-size:30px;margin:0 0 10px}
-.hero p{color:#bdcfce;line-height:1.6}
-.section-title{font-size:21px;margin:26px 0 15px}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
-input,select,textarea{
-width:100%;padding:13px;background:#0c1420;
-border:1px solid var(--border);border-radius:10px;
-color:white;margin:6px 0 12px;min-width:0
+.hero h2{font-size:25px;margin:0 0 9px}
+.hero p{color:#bbb;margin:0;font-size:14px;line-height:1.5}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:18px 0;
 }
-textarea{min-height:90px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}
-.card img{width:100%;height:180px;object-fit:cover;background:#1b2939}
-.cardbody{padding:15px}
-.card h3{margin:12px 0 8px}
-.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#153b30;color:var(--green);font-size:11px}
-.muted{color:var(--muted);font-size:13px;line-height:1.5}
-.cardbuttons{display:flex;gap:8px;margin-top:13px}
-.cardbuttons button{flex:1}
-.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);background:var(--panel);border-radius:14px}
-#loginBox,#adminPanel{display:none;background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:17px;margin-top:15px}
-#adminSection{margin-top:35px}
-.adminrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#0d1622;border-radius:11px;margin:8px 0}
-.adminrow button{padding:9px}
-.status{color:var(--green);font-size:13px}
-footer{text-align:center;color:var(--muted);padding:35px;font-size:12px}
-hr{border:0;border-top:1px solid var(--border);margin:20px 0}
-@media(max-width:500px){
-main{padding:14px}
-.hero h1{font-size:25px}
-.filters{grid-template-columns:1fr}
+.stat{
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--panel);
+}
+.stat strong{display:block;color:var(--red2);font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.section-title{
+  font-size:17px;
+  margin:25px 0 13px;
+}
+.search{
+  width:100%;
+  padding:14px 15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--panel);
+  color:white;
+  outline:none;
+  margin-bottom:13px;
+}
+.search:focus,input:focus,select:focus,textarea:focus{border-color:var(--red)}
+.filters,.th-filters{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:2px 0 12px;
+  scrollbar-width:thin;
+}
+.filter-btn,.th-btn{
+  flex-shrink:0;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:#ccc;
+  border-radius:9px;
+  padding:10px 13px;
+  font-size:13px;
+}
+.filter-btn.active,.th-btn.active{
+  background:var(--red);
+  border-color:var(--red);
+  color:white;
+}
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+select,input,textarea{
+  background:#101010;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px;
+  width:100%;
+  outline:none;
+}
+.toolbar select{width:auto;min-width:150px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+  gap:14px;
+}
+.card{
+  overflow:hidden;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+.card img{
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  display:block;
+  background:#222;
+}
+.card-content{padding:14px}
+.card h3{margin:0 0 8px;font-size:16px}
+.meta{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.tag{
+  background:#292020;
+  color:#ff9aa3;
+  border:1px solid #492027;
+  padding:5px 8px;
+  border-radius:6px;
+  font-size:11px;
+}
+.description{
+  color:#aaa;
+  font-size:13px;
+  line-height:1.45;
+  margin:8px 0 12px;
+}
+.btn{
+  border:0;
+  border-radius:9px;
+  padding:11px 14px;
+  color:white;
+  background:var(--red);
+  font-weight:700;
+}
+.btn:hover{background:var(--red2)}
+.btn.secondary{
+  background:#292929;
+  border:1px solid #444;
+}
+.btn.danger{background:#7d101b}
+.btn.full{width:100%}
+.like-button{
+  width:100%;
+  margin:3px 0 10px;
+  padding:11px;
+  background:#29151a;
+  color:#ff7788;
+  border:1px solid #64212d;
+  border-radius:9px;
+  font-weight:800;
+}
+.like-button.liked{
+  background:#641b29;
+  color:#fff;
+  border-color:#e32636;
+}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap}
+.card-actions .btn{flex:1;font-size:12px;padding:10px 7px}
+.empty{
+  text-align:center;
+  color:#999;
+  padding:35px 10px;
+  border:1px dashed #444;
+  border-radius:13px;
+  grid-column:1/-1;
+}
+.admin-area{
+  margin-top:35px;
+  padding:17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+.admin-area h2{margin:0 0 12px;font-size:18px}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.form-grid .wide{grid-column:1/-1}
+.field label{
+  display:block;
+  color:#bbb;
+  font-size:12px;
+  margin:0 0 6px;
+}
+.field{margin-bottom:10px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hidden{display:none!important}
+.status{font-size:13px;color:#aaa;margin-top:10px}
+footer{
+  text-align:center;
+  color:#666;
+  font-size:12px;
+  padding:25px 10px;
+}
+@media(max-width:600px){
+  .header-inner{align-items:flex-start}
+  .logo h1{font-size:18px}
+  .hero h2{font-size:22px}
+  .stats{gap:7px}
+  .stat{padding:11px}
+  .stat strong{font-size:19px}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .wide{grid-column:auto}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-<div class="head">
-<div class="logo">⚔ COC BASE</div>
-<div class="sub">CLASH OF CLANS BASE COLLECTION</div>
-</div>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">C</div>
+      <div>
+        <h1>COC BASE</h1>
+        <p>BASE COLLECTION</p>
+      </div>
+    </div>
+    <button class="btn secondary" id="adminToggle">Admin</button>
+  </div>
 </header>
 
-<nav id="navigation">
-<button class="active" data-cat="Tümü">Tümü</button>
-<button data-cat="Savaş">Savaş</button>
-<button data-cat="Kupa">Kupa</button>
-<button data-cat="Farm">Farm</button>
-<button data-cat="Anti 3 Yıldız">Anti 3 Yıldız</button>
-<button data-cat="Trol">Trol</button>
-</nav>
+<main class="container">
+  <section class="hero">
+    <h2>En iyi köy düzenlerini keşfet!</h2>
+    <p>Clash of Clans köy düzenlerini keşfet, beğen ve oyununda kullan.</p>
+  </section>
 
-<main>
+  <section class="stats">
+    <div class="stat"><strong id="totalBases">0</strong><span>Toplam düzen</span></div>
+    <div class="stat"><strong id="totalLikes">0</strong><span>Toplam beğeni</span></div>
+    <div class="stat"><strong id="popularCount">0</strong><span>Beğeni alan düzen</span></div>
+  </section>
 
-<section class="hero">
-<h1>Köyünü Güçlendir.</h1>
-<p>Clash of Clans için en iyi köy düzenlerini keşfet. Belediye binanı seç, düzenini bul ve oyunda aç.</p>
-<button class="primary" id="explore">Düzenleri Keşfet ↓</button>
-</section>
+  <h2 class="section-title">Düzenleri keşfet</h2>
+  <input id="searchInput" class="search" placeholder="Düzen ara...">
 
-<h2 class="section-title" id="galleryTitle">🏰 Düzen Galerisi</h2>
+  <div class="filters" id="categoryFilters">
+    <button class="filter-btn active" data-category="Tümü">Tümü</button>
+    <button class="filter-btn" data-category="Savaş">Savaş</button>
+    <button class="filter-btn" data-category="Kupa">Kupa</button>
+    <button class="filter-btn" data-category="Farm">Farm</button>
+    <button class="filter-btn" data-category="Anti 3 Yıldız">Anti 3 Yıldız</button>
+    <button class="filter-btn" data-category="Trol">Trol</button>
+    <button class="filter-btn" data-category="Popüler">❤️ Popüler</button>
+  </div>
 
-<div class="filters">
-<select id="thFilter">
-<option value="">Bütün Belediye Binaları</option>
-</select>
-<input id="search" type="search" placeholder="Düzen ara...">
-</div>
+  <h3 class="section-title">Belediye binası seviyesi</h3>
+  <div class="th-filters" id="thFilters">
+    <button class="th-btn active" data-th="0">Tümü</button>
+    <button class="th-btn" data-th="1">TH1</button>
+    <button class="th-btn" data-th="2">TH2</button>
+    <button class="th-btn" data-th="3">TH3</button>
+    <button class="th-btn" data-th="4">TH4</button>
+    <button class="th-btn" data-th="5">TH5</button>
+    <button class="th-btn" data-th="6">TH6</button>
+    <button class="th-btn" data-th="7">TH7</button>
+    <button class="th-btn" data-th="8">TH8</button>
+    <button class="th-btn" data-th="9">TH9</button>
+    <button class="th-btn" data-th="10">TH10</button>
+    <button class="th-btn" data-th="11">TH11</button>
+    <button class="th-btn" data-th="12">TH12</button>
+    <button class="th-btn" data-th="13">TH13</button>
+    <button class="th-btn" data-th="14">TH14</button>
+    <button class="th-btn" data-th="15">TH15</button>
+    <button class="th-btn" data-th="16">TH16</button>
+    <button class="th-btn" data-th="17">TH17</button>
+    <button class="th-btn" data-th="18">TH18</button>
+    <button class="th-btn" data-th="19">TH19</button>
+  </div>
 
-<div class="grid" id="gallery">
-<div class="empty">Düzenler yükleniyor...</div>
-</div>
+  <div class="toolbar">
+    <span id="resultCount" style="color:#999;font-size:13px">Düzenler yükleniyor...</span>
+    <select id="sortSelect">
+      <option value="new">En yeni</option>
+      <option value="popular">En çok beğenilen</option>
+      <option value="old">En eski</option>
+    </select>
+  </div>
 
-<section id="adminSection">
-<h2 class="section-title">⚙ Yönetim</h2>
-<button id="loginToggle">Yönetici Girişi</button>
+  <div class="grid" id="baseGrid">
+    <div class="empty">Düzenler yükleniyor...</div>
+  </div>
 
-<div id="loginBox">
-<h3>Yönetici Hesabı</h3>
-<input id="email" type="email" placeholder="E-posta">
-<input id="password" type="password" placeholder="Şifre">
-<button class="primary" id="loginButton">Giriş Yap</button>
-<p class="muted" id="loginMessage"></p>
-</div>
+  <section class="admin-area hidden" id="adminPanel">
+    <h2>🔐 Yönetici paneli</h2>
 
-<div id="adminPanel">
-<h2>Yönetici Paneli</h2>
-<p class="status">● Yönetici oturumu açık</p>
-<hr>
+    <div id="loginArea">
+      <div class="field">
+        <label>E-posta</label>
+        <input id="adminEmail" type="email" placeholder="Admin e-posta">
+      </div>
+      <div class="field">
+        <label>Şifre</label>
+        <input id="adminPassword" type="password" placeholder="Admin şifresi">
+      </div>
+      <button class="btn full" id="loginBtn">Giriş yap</button>
+    </div>
 
-<h3>Yeni Düzen Ekle</h3>
+    <div id="adminControls" class="hidden">
+      <p style="color:#aaa;font-size:13px">Yönetici olarak giriş yaptın.</p>
+      <button class="btn secondary" id="logoutBtn">Çıkış yap</button>
+      <hr style="border-color:#333;margin:18px 0">
 
-<label>Düzen adı</label>
-<input id="baseTitle" placeholder="TH19 Savaş Düzeni">
+      <h3 id="formTitle">Yeni düzen ekle</h3>
+      <form id="baseForm">
+        <input type="hidden" id="editId">
 
-<label>Belediye binası</label>
-<select id="baseTH"></select>
+        <div class="form-grid">
+          <div class="field">
+            <label>Düzen adı</label>
+            <input id="baseTitle" required placeholder="Örn: TH15 Savaş Düzeni">
+          </div>
 
-<label>Kategori</label>
-<select id="baseCategory">
-<option>Savaş</option>
-<option>Kupa</option>
-<option>Farm</option>
-<option>Anti 3 Yıldız</option>
-<option>Trol</option>
-</select>
+          <div class="field">
+            <label>Belediye binası</label>
+            <select id="baseTH" required>
+              <option value="">TH seç</option>
+              <option value="1">TH1</option><option value="2">TH2</option>
+              <option value="3">TH3</option><option value="4">TH4</option>
+              <option value="5">TH5</option><option value="6">TH6</option>
+              <option value="7">TH7</option><option value="8">TH8</option>
+              <option value="9">TH9</option><option value="10">TH10</option>
+              <option value="11">TH11</option><option value="12">TH12</option>
+              <option value="13">TH13</option><option value="14">TH14</option>
+              <option value="15">TH15</option><option value="16">TH16</option>
+              <option value="17">TH17</option><option value="18">TH18</option>
+              <option value="19">TH19</option>
+            </select>
+          </div>
 
-<label>Fotoğraf</label>
-<input id="baseImage" type="file" accept="image/*">
+          <div class="field">
+            <label>Kategori</label>
+            <select id="baseCategory" required>
+              <option value="Savaş">Savaş</option>
+              <option value="Kupa">Kupa</option>
+              <option value="Farm">Farm</option>
+              <option value="Anti 3 Yıldız">Anti 3 Yıldız</option>
+              <option value="Trol">Trol</option>
+            </select>
+          </div>
 
-<label>Oyunda açma bağlantısı</label>
-<input id="baseURL" type="url" placeholder="https://link.clashofclans.com/...">
+          <div class="field">
+            <label>Görsel URL (isteğe bağlı)</label>
+            <input id="baseImage" type="url" placeholder="https://...">
+          </div>
 
-<label>Açıklama</label>
-<textarea id="baseDescription" placeholder="Düzen açıklaması"></textarea>
+          <div class="field wide">
+            <label>Görsel yükle (isteğe bağlı)</label>
+            <input id="imageFile" type="file" accept="image/*">
+          </div>
 
-<button class="primary" id="publishButton">+ Düzeni Yayınla</button>
-<p class="muted" id="adminMessage"></p>
+          <div class="field wide">
+            <label>Oyun paylaşım bağlantısı</label>
+            <input id="baseShare" type="url" required placeholder="https://link.clashofclans.com/...">
+          </div>
 
-<hr>
-<h3>Yayınlanan Düzenler</h3>
-<div id="adminList"></div>
-<button class="danger" id="logoutButton">Oturumu Kapat</button>
-</div>
-</section>
+          <div class="field wide">
+            <label>Açıklama</label>
+            <textarea id="baseDescription" rows="3" placeholder="Düzen hakkında bilgi..."></textarea>
+          </div>
+        </div>
 
+        <div class="admin-actions">
+          <button class="btn" type="submit" id="saveBaseBtn">Düzeni kaydet</button>
+          <button class="btn secondary hidden" type="button" id="cancelEditBtn">Düzenlemeyi iptal et</button>
+        </div>
+      </form>
+      <p class="status" id="adminStatus"></p>
+    </div>
+  </section>
 </main>
 
-<footer>
-<strong>COC BASE</strong>
-<p>Bağımsız Clash of Clans düzen paylaşım platformu.</p>
-</footer>
+<footer>COC BASE · Clash of Clans Base Collection</footer>
 
 <script>
 "use strict";
 
-const SUPABASE_URL="https://mvqtkqlwxawnjzzagchd.supabase.co";
-const SUPABASE_KEY="sb_publishable_pRvPTfsGWt8bR-2z223QSw_oFP-ENfm";
+/* SUPABASE AYARLARI */
+const SUPABASE_URL = "https://mvqtkqlwxawnjzzagchd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pRvPTfsGWt8bR-2z223QSw_oFP-ENfm";
 
-const $=id=>document.getElementById(id);
+let db = null;
+let bases = [];
+let currentCategory = "Tümü";
+let currentTH = 0;
+let isAdmin = false;
+let likeCounts = new Map();
+let likedBases = new Set();
+let likeBusy = new Set();
 
-let db=null;
-let bases=[];
-let category="Tümü";
-let isAdmin=false;
-let editingId=null;
+const $ = id => document.getElementById(id);
 
-/* TH seçenekleri */
-for(let i=1;i<=19;i++){
-$("thFilter").add(new Option("Belediye Binası "+i,i));
-$("baseTH").add(new Option("TH "+i,i));
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
 }
 
-/* Kategori sistemi - Supabase'den bağımsız */
-$("navigation").addEventListener("click",function(e){
-const btn=e.target.closest("button[data-cat]");
-if(!btn)return;
-
-category=btn.dataset.cat;
-
-document.querySelectorAll("#navigation button").forEach(b=>{
-b.classList.toggle("active",b===btn);
-});
-
-render();
-});
-
-$("thFilter").addEventListener("change",render);
-$("search").addEventListener("input",render);
-
-$("explore").addEventListener("click",()=>{
-$("galleryTitle").scrollIntoView({behavior:"smooth"});
-});
-
-$("loginToggle").addEventListener("click",()=>{
-$("loginBox").style.display=
-$("loginBox").style.display==="block"?"none":"block";
-});
-
-function safe(v){
-return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
+function getVisitorId(){
+  let id = localStorage.getItem("coc_visitor_id");
+  if(!id){
+    id = crypto.randomUUID
+      ? crypto.randomUUID()
+      : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{
+          const r=Math.random()*16|0;
+          return (c==="x"?r:(r&3|8)).toString(16);
+        });
+    localStorage.setItem("coc_visitor_id",id);
+  }
+  return id;
 }
 
-function safeLink(v){
-try{
-const u=new URL(v);
-return u.protocol==="https:"?u.href:"";
-}catch{return "";}
+const visitorId = getVisitorId();
+
+function setStatus(message){
+  $("adminStatus").textContent = message;
 }
 
-function render(){
-const th=$("thFilter").value;
-const q=$("search").value.toLocaleLowerCase("tr");
-
-const filtered=bases.filter(b=>
-(category==="Tümü"||b.category===category)&&
-(!th||String(b.town_hall)===th)&&
-(b.title+" "+(b.description||"")).toLocaleLowerCase("tr").includes(q)
-);
-
-const gallery=$("gallery");
-gallery.replaceChildren();
-
-if(!filtered.length){
-gallery.innerHTML='<div class="empty">Bu kategoride henüz düzen yok.</div>';
-return;
-}
-
-filtered.forEach(b=>{
-const card=document.createElement("article");
-card.className="card";
-
-const img=document.createElement("img");
-img.src=b.image_url||"";
-img.alt=b.title||"COC BASE";
-img.loading="lazy";
-
-const body=document.createElement("div");
-body.className="cardbody";
-
-body.innerHTML=`
-<span class="tag">${safe(b.category)}</span>
-<h3>${safe(b.title)}</h3>
-<p class="muted">Belediye Binası ${safe(b.town_hall)}</p>
-<p class="muted">${safe(b.description)}</p>
-`;
-
-const link=safeLink(b.share_url);
-
-if(link){
-const row=document.createElement("div");
-row.className="cardbuttons";
-
-const btn=document.createElement("button");
-btn.className="primary";
-btn.textContent="Oyunda Aç";
-
-btn.addEventListener("click",()=>{
-window.location.href=link;
-});
-
-row.appendChild(btn);
-body.appendChild(row);
-}
-
-card.append(img,body);
-gallery.appendChild(card);
-});
-}
-
-function showError(message){
-$("gallery").innerHTML='<div class="empty">'+safe(message)+'</div>';
-}
-
+/* VERİLERİ YÜKLE */
 async function loadBases(){
-if(!db){
-showError("Supabase bağlantısı kurulamadı.");
-return;
+  $("baseGrid").innerHTML = '<div class="empty">Düzenler yükleniyor...</div>';
+
+  const {data,error} = await db
+    .from("coc_bases")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    console.error(error);
+    $("baseGrid").innerHTML =
+      '<div class="empty">Düzenler yüklenemedi: '+escapeHTML(error.message)+'</div>';
+    return;
+  }
+
+  bases = data || [];
+  await loadLikes();
+  render();
 }
 
-$("gallery").innerHTML='<div class="empty">Düzenler yükleniyor...</div>';
+/* BEĞENİLERİ YÜKLE */
+async function loadLikes(){
+  likeCounts.clear();
+  likedBases.clear();
 
-const {data,error}=await db.from("coc_bases")
-.select("*").order("created_at",{ascending:false});
+  if(!bases.length){
+    updateStats();
+    return;
+  }
 
-if(error){
-showError("Veri yüklenemedi: "+error.message);
-return;
+  const ids = bases.map(base=>base.id);
+
+  const {data,error} = await db
+    .from("coc_base_likes")
+    .select("base_id,visitor_id")
+    .in("base_id",ids);
+
+  if(error){
+    console.error("Beğeniler yüklenemedi:",error);
+    updateStats();
+    return;
+  }
+
+  (data||[]).forEach(item=>{
+    likeCounts.set(
+      item.base_id,
+      (likeCounts.get(item.base_id)||0)+1
+    );
+
+    if(item.visitor_id===visitorId){
+      likedBases.add(item.base_id);
+    }
+  });
+
+  updateStats();
 }
 
-bases=data||[];
-render();
-renderAdmin();
+/* BEĞENİ EKLE / GERİ AL */
+async function toggleLike(id){
+  if(likeBusy.has(id)) return;
+  likeBusy.add(id);
+
+  const alreadyLiked = likedBases.has(id);
+  let result;
+
+  if(alreadyLiked){
+    result = await db
+      .from("coc_base_likes")
+      .delete()
+      .eq("base_id",id)
+      .eq("visitor_id",visitorId);
+  }else{
+    result = await db
+      .from("coc_base_likes")
+      .insert({base_id:id,visitor_id:visitorId});
+  }
+
+  likeBusy.delete(id);
+
+  if(result.error){
+    alert("Beğeni işlemi yapılamadı: "+result.error.message);
+    return;
+  }
+
+  await loadLikes();
+  render();
 }
+
+function updateStats(){
+  $("totalBases").textContent = bases.length;
+
+  let total = 0;
+  let popular = 0;
+
+  likeCounts.forEach(count=>{
+    total += count;
+    if(count>0) popular++;
+  });
+
+  $("totalLikes").textContent = total;
+  $("popularCount").textContent = popular;
+}
+
+/* GALERİ */
+function render(){
+  const search = $("searchInput").value.trim().toLocaleLowerCase("tr");
+  let list = [...bases];
+
+  if(currentCategory==="Popüler"){
+    list = list.filter(base=>(likeCounts.get(base.id)||0)>0);
+  }else if(currentCategory!=="Tümü"){
+    list = list.filter(base=>base.category===currentCategory);
+  }
+
+  if(currentTH){
+    list = list.filter(base=>Number(base.town_hall)===currentTH);
+  }
+
+  if(search){
+    list = list.filter(base=>
+      String(base.title||"").toLocaleLowerCase("tr").includes(search) ||
+      String(base.description||"").toLocaleLowerCase("tr").includes(search) ||
+      String(base.category||"").toLocaleLowerCase("tr").includes(search)
+    );
+  }
+
+  const sort = $("sortSelect").value;
+  if(sort==="popular"){
+    list.sort((a,b)=>
+      (likeCounts.get(b.id)||0)-(likeCounts.get(a.id)||0)
+    );
+  }else if(sort==="old"){
+    list.reverse();
+  }
+
+  $("resultCount").textContent = list.length+" düzen bulundu";
+
+  if(!list.length){
+    $("baseGrid").innerHTML =
+      '<div class="empty">Bu filtrede henüz düzen bulunmuyor.</div>';
+    updateStats();
+    return;
+  }
+
+  $("baseGrid").innerHTML = list.map(base=>{
+    const liked = likedBases.has(base.id);
+    const count = likeCounts.get(base.id)||0;
+    const image = base.image_url
+      ? escapeHTML(base.image_url)
+      : "";
+
+    return `
+      <article class="card">
+        ${image
+          ? `<img src="${image}" alt="${escapeHTML(base.title)}" loading="lazy" onerror="this.style.display='none'">`
+          : `<div style="aspect-ratio:16/10;background:#242424;display:grid;place-items:center;color:#777">Görsel yok</div>`
+        }
+        <div class="card-content">
+          <h3>${escapeHTML(base.title)}</h3>
+          <div class="meta">
+            <span class="tag">TH${escapeHTML(base.town_hall)}</span>
+            <span class="tag">${escapeHTML(base.category)}</span>
+          </div>
+          ${base.description
+            ? `<p class="description">${escapeHTML(base.description)}</p>`
+            : ""}
+          <button class="like-button ${liked?"liked":""}" data-like="${escapeHTML(base.id)}">
+            ${liked?"❤️ Beğendin":"♡ Beğen"} · ${count}
+          </button>
+          <div class="card-actions">
+            <button class="btn" data-open="${escapeHTML(base.id)}">Oyunda aç</button>
+            ${isAdmin ? `
+              <button class="btn secondary" data-edit="${escapeHTML(base.id)}">Düzenle</button>
+              <button class="btn danger" data-delete="${escapeHTML(base.id)}">Sil</button>
+            `:""}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  updateStats();
+}
+
+/* KATEGORİ VE FİLTRELER */
+$("categoryFilters").addEventListener("click",event=>{
+  const button = event.target.closest("[data-category]");
+  if(!button)return;
+
+  currentCategory = button.dataset.category;
+
+  document.querySelectorAll(".filter-btn").forEach(item=>
+    item.classList.toggle("active",item===button)
+  );
+
+  render();
+});
+
+$("thFilters").addEventListener("click",event=>{
+  const button = event.target.closest("[data-th]");
+  if(!button)return;
+
+  currentTH = Number(button.dataset.th);
+
+  document.querySelectorAll(".th-btn").forEach(item=>
+    item.classList.toggle("active",item===button)
+  );
+
+  render();
+});
+
+$("searchInput").addEventListener("input",render);
+$("sortSelect").addEventListener("change",render);
+
+/* KART BUTONLARI */
+$("baseGrid").addEventListener("click",async event=>{
+  const likeButton = event.target.closest("[data-like]");
+  const openButton = event.target.closest("[data-open]");
+  const editButton = event.target.closest("[data-edit]");
+  const deleteButton = event.target.closest("[data-delete]");
+
+  if(likeButton){
+    await toggleLike(likeButton.dataset.like);
+    return;
+  }
+
+  if(openButton){
+    const base = bases.find(item=>item.id===openButton.dataset.open);
+    if(base?.share_url){
+      window.location.href = base.share_url;
+    }
+    return;
+  }
+
+  if(editButton){
+    editBase(editButton.dataset.edit);
+    return;
+  }
+
+  if(deleteButton){
+    deleteBase(deleteButton.dataset.delete);
+  }
+});
+
+/* ADMIN PANELİ */
+$("adminToggle").addEventListener("click",()=>{
+  $("adminPanel").classList.toggle("hidden");
+  $("adminPanel").scrollIntoView({behavior:"smooth",block:"start"});
+});
 
 async function checkAdmin(){
-if(!db)return;
+  const {data:{user}} = await db.auth.getUser();
 
-const {data,error}=await db.rpc("is_coc_admin");
-isAdmin=!error&&data===true;
+  if(!user){
+    isAdmin = false;
+    showAdminState(false);
+    render();
+    return;
+  }
 
-$("adminPanel").style.display=isAdmin?"block":"none";
-$("loginToggle").style.display=isAdmin?"none":"inline-block";
+  const {data,error} = await db.rpc("is_coc_admin");
 
-if(isAdmin)renderAdmin();
+  isAdmin = !error && data===true;
+
+  showAdminState(isAdmin);
+  render();
 }
 
-async function login(){
-if(!db){
-$("loginMessage").textContent="Supabase bağlantısı yok.";
-return;
+function showAdminState(admin){
+  $("loginArea").classList.toggle("hidden",admin);
+  $("adminControls").classList.toggle("hidden",!admin);
 }
 
-$("loginMessage").textContent="Giriş yapılıyor...";
+/* GİRİŞ */
+$("loginBtn").addEventListener("click",async()=>{
+  const email = $("adminEmail").value.trim();
+  const password = $("adminPassword").value;
 
-const {error}=await db.auth.signInWithPassword({
-email:$("email").value.trim(),
-password:$("password").value
+  if(!email || !password){
+    alert("E-posta ve şifre gir.");
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Giriş yapılıyor...";
+
+  const {error} = await db.auth.signInWithPassword({
+    email,password
+  });
+
+  $("loginBtn").disabled = false;
+  $("loginBtn").textContent = "Giriş yap";
+
+  if(error){
+    alert("Giriş başarısız: "+error.message);
+    return;
+  }
+
+  await checkAdmin();
+
+  if(!isAdmin){
+    alert("Bu hesap yönetici olarak yetkilendirilmemiş.");
+    await db.auth.signOut();
+    return;
+  }
+
+  alert("Yönetici girişi başarılı.");
 });
 
-if(error){
-$("loginMessage").textContent=error.message;
-return;
-}
-
-await checkAdmin();
-
-if(!isAdmin){
-await db.auth.signOut();
-$("loginMessage").textContent="Bu hesap yönetici olarak yetkilendirilmemiş.";
-}else{
-$("loginMessage").textContent="Giriş başarılı!";
-}
-}
-
-$("loginButton").addEventListener("click",login);
-
-async function publish(){
-if(!isAdmin||!db)return;
-
-const title=$("baseTitle").value.trim();
-const townHall=Number($("baseTH").value);
-const cat=$("baseCategory").value;
-const file=$("baseImage").files[0];
-const share=$("baseURL").value.trim();
-const description=$("baseDescription").value.trim();
-
-if(!title||!townHall){
-$("adminMessage").textContent="Düzen adı ve TH seviyesi gerekli.";
-return;
-}
-
-if(!editingId&&!file){
-$("adminMessage").textContent="Fotoğraf seçmelisin.";
-return;
-}
-
-if(file&&(file.size>5*1024*1024||!file.type.startsWith("image/"))){
-$("adminMessage").textContent="En fazla 5 MB boyutunda fotoğraf seç.";
-return;
-}
-
-if(share&&!safeLink(share)){
-$("adminMessage").textContent="Bağlantı HTTPS olmalı.";
-return;
-}
-
-$("publishButton").disabled=true;
-
-let imageURL=null;
-let uploadedPath=null;
-
-try{
-if(file){
-$("adminMessage").textContent="Fotoğraf yükleniyor...";
-
-uploadedPath=crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-
-const {error}=await db.storage.from("coc-images")
-.upload(uploadedPath,file,{contentType:file.type});
-
-if(error)throw error;
-
-imageURL=db.storage.from("coc-images")
-.getPublicUrl(uploadedPath).data.publicUrl;
-}
-
-const record={
-title,
-town_hall:townHall,
-category:cat,
-share_url:share||null,
-description
-};
-
-if(imageURL)record.image_url=imageURL;
-
-let result;
-
-if(editingId){
-result=await db.from("coc_bases").update(record).eq("id",editingId);
-}else{
-record.image_url=imageURL;
-result=await db.from("coc_bases").insert(record);
-}
-
-if(result.error)throw result.error;
-
-$("adminMessage").textContent=editingId?"Düzen güncellendi!":"Düzen yayınlandı!";
-
-editingId=null;
-$("publishButton").textContent="+ Düzeni Yayınla";
-$("baseTitle").value="";
-$("baseImage").value="";
-$("baseURL").value="";
-$("baseDescription").value="";
-
-await loadBases();
-
-}catch(error){
-if(uploadedPath){
-await db.storage.from("coc-images").remove([uploadedPath]);
-}
-$("adminMessage").textContent=error.message||"Bir hata oluştu.";
-}finally{
-$("publishButton").disabled=false;
-}
-}
-
-$("publishButton").addEventListener("click",publish);
-
-function renderAdmin(){
-const list=$("adminList");
-list.replaceChildren();
-
-if(!isAdmin)return;
-
-bases.forEach(b=>{
-const row=document.createElement("div");
-row.className="adminrow";
-
-const name=document.createElement("span");
-name.textContent=b.title+" · TH"+b.town_hall;
-
-const actions=document.createElement("div");
-
-const edit=document.createElement("button");
-edit.textContent="Düzenle";
-
-edit.addEventListener("click",()=>{
-editingId=b.id;
-$("baseTitle").value=b.title;
-$("baseTH").value=b.town_hall;
-$("baseCategory").value=b.category;
-$("baseURL").value=b.share_url||"";
-$("baseDescription").value=b.description||"";
-$("publishButton").textContent="Değişiklikleri Kaydet";
-$("adminMessage").textContent="Fotoğrafı değiştirmek isteğe bağlı.";
-$("baseImage").value="";
-$("adminSection").scrollIntoView({behavior:"smooth"});
+/* ÇIKIŞ */
+$("logoutBtn").addEventListener("click",async()=>{
+  await db.auth.signOut();
+  isAdmin = false;
+  showAdminState(false);
+  render();
 });
 
-const del=document.createElement("button");
-del.className="danger";
-del.textContent="Sil";
-del.addEventListener("click",()=>deleteBase(b.id));
+/* GÖRSEL YÜKLE */
+async function uploadImage(file){
+  const extension = file.name.split(".").pop().toLowerCase();
+  const fileName = Date.now()+"-"+Math.random().toString(36).slice(2)+"."+extension;
+  const path = fileName;
 
-actions.append(edit,del);
-row.append(name,actions);
-list.appendChild(row);
-});
+  const {error} = await db.storage
+    .from("coc-images")
+    .upload(path,file,{upsert:false});
+
+  if(error) throw error;
+
+  const {data} = db.storage
+    .from("coc-images")
+    .getPublicUrl(path);
+
+  return data.publicUrl;
 }
 
+/* DÜZEN KAYDET */
+$("baseForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!isAdmin){
+    alert("Bu işlem için admin girişi gerekli.");
+    return;
+  }
+
+  const id = $("editId").value;
+  let imageUrl = $("baseImage").value.trim();
+  const file = $("imageFile").files[0];
+
+  const saveButton = $("saveBaseBtn");
+  saveButton.disabled = true;
+  saveButton.textContent = "Kaydediliyor...";
+  setStatus("İşlem devam ediyor...");
+
+  try{
+    if(file){
+      imageUrl = await uploadImage(file);
+    }
+
+    const payload = {
+      title:$("baseTitle").value.trim(),
+      town_hall:Number($("baseTH").value),
+      category:$("baseCategory").value,
+      image_url:imageUrl || null,
+      share_url:$("baseShare").value.trim(),
+      description:$("baseDescription").value.trim()
+    };
+
+    let result;
+
+    if(id){
+      result = await db
+        .from("coc_bases")
+        .update(payload)
+        .eq("id",id);
+    }else{
+      result = await db
+        .from("coc_bases")
+        .insert(payload);
+    }
+
+    if(result.error) throw result.error;
+
+    setStatus(id?"Düzen güncellendi.":"Yeni düzen eklendi.");
+    resetForm();
+    await loadBases();
+
+  }catch(error){
+    console.error(error);
+    setStatus("Hata: "+error.message);
+    alert("Kaydetme hatası: "+error.message);
+  }finally{
+    saveButton.disabled = false;
+    saveButton.textContent = "Düzeni kaydet";
+  }
+});
+
+/* DÜZENLE */
+function editBase(id){
+  const base = bases.find(item=>item.id===id);
+  if(!base)return;
+
+  $("editId").value = base.id;
+  $("baseTitle").value = base.title||"";
+  $("baseTH").value = base.town_hall;
+  $("baseCategory").value = base.category||"Savaş";
+  $("baseImage").value = base.image_url||"";
+  $("baseShare").value = base.share_url||"";
+  $("baseDescription").value = base.description||"";
+
+  $("formTitle").textContent = "Düzeni düzenle";
+  $("saveBaseBtn").textContent = "Değişiklikleri kaydet";
+  $("cancelEditBtn").classList.remove("hidden");
+
+  $("adminPanel").scrollIntoView({behavior:"smooth"});
+}
+
+/* DÜZENLEMEYİ İPTAL ET */
+function resetForm(){
+  $("baseForm").reset();
+  $("editId").value = "";
+  $("formTitle").textContent = "Yeni düzen ekle";
+  $("saveBaseBtn").textContent = "Düzeni kaydet";
+  $("cancelEditBtn").classList.add("hidden");
+}
+
+$("cancelEditBtn").addEventListener("click",resetForm);
+
+/* SİL */
 async function deleteBase(id){
-if(!isAdmin||!confirm("Bu düzen silinsin mi?"))return;
+  if(!isAdmin)return;
 
-const {error}=await db.from("coc_bases").delete().eq("id",id);
+  const base = bases.find(item=>item.id===id);
+  if(!base)return;
 
-if(error){
-$("adminMessage").textContent=error.message;
-return;
+  if(!confirm('"'+base.title+'" düzenini silmek istiyor musun?'))return;
+
+  const {error} = await db
+    .from("coc_bases")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    alert("Silinemedi: "+error.message);
+    return;
+  }
+
+  await loadBases();
 }
 
-$("adminMessage").textContent="Düzen silindi.";
-await loadBases();
-}
-
-async function logout(){
-if(db)await db.auth.signOut();
-
-isAdmin=false;
-$("adminPanel").style.display="none";
-$("loginToggle").style.display="inline-block";
-$("loginBox").style.display="none";
-}
-
-$("logoutButton").addEventListener("click",logout);
-
+/* BAŞLAT */
 async function start(){
-/* Önce sayfa etkileşimleri hazırlandı; sonra Supabase deneniyor. */
-if(!window.supabase||!window.supabase.createClient){
-showError("Supabase kütüphanesi yüklenemedi. İnternet bağlantını kontrol et.");
-return;
-}
+  if(!window.supabase){
+    $("baseGrid").innerHTML =
+      '<div class="empty">Supabase bağlantı kütüphanesi yüklenemedi. Sayfayı yenile.</div>';
+    return;
+  }
 
-try{
-db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-await loadBases();
+  await checkAdmin();
+  await loadBases();
 
-const {data}=await db.auth.getSession();
-if(data.session)await checkAdmin();
-
-db.auth.onAuthStateChange((event)=>{
-if(event==="SIGNED_IN"||event==="SIGNED_OUT"){
-setTimeout(checkAdmin,0);
-}
-});
-
-}catch(error){
-showError("Bağlantı hatası: "+error.message);
-}
+  db.auth.onAuthStateChange(()=>{
+    setTimeout(checkAdmin,0);
+  });
 }
 
 start();
 </script>
-
 </body>
 </html>
