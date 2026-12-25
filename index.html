@@ -10,249 +10,91 @@
 
 <style>
 :root{
-  --bg:#090909;
-  --panel:#141414;
-  --panel2:#1b1b1b;
-  --red:#e32636;
-  --red2:#ff4050;
-  --text:#f5f5f5;
-  --muted:#999;
-  --border:#303030;
+  --bg:#090909;--panel:#141414;--panel2:#1b1b1b;
+  --red:#e32636;--red2:#ff4050;--text:#f5f5f5;
+  --muted:#999;--border:#303030;--gold:#ffc247;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{
-  padding:24px 16px;
-  background:linear-gradient(135deg,#250609,#090909 75%);
-  border-bottom:1px solid #451018;
-}
-.header-inner{
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-.logo{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.logo-icon{
-  width:46px;height:46px;
-  display:grid;place-items:center;
-  background:var(--red);
-  border-radius:13px;
-  font-size:25px;
-  font-weight:900;
-}
+header{padding:24px 16px;background:linear-gradient(135deg,#250609,#090909 75%);border-bottom:1px solid #451018}
+.header-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:46px;height:46px;display:grid;place-items:center;background:var(--red);border-radius:13px;font-size:25px;font-weight:900}
 .logo h1{font-size:21px;margin:0}
 .logo p{margin:4px 0 0;color:#aaa;font-size:12px}
 .container{max-width:1100px;margin:auto;padding:20px 15px 50px}
-.hero{
-  padding:26px 20px;
-  border:1px solid #49131b;
-  border-radius:18px;
-  background:linear-gradient(120deg,#26080d,#151010);
-  margin-bottom:20px;
-}
+.hero{padding:26px 20px;border:1px solid #49131b;border-radius:18px;background:linear-gradient(120deg,#26080d,#151010);margin-bottom:20px}
 .hero h2{font-size:25px;margin:0 0 9px}
 .hero p{color:#bbb;margin:0;font-size:14px;line-height:1.5}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin:18px 0;
-}
-.stat{
-  padding:15px;
-  border:1px solid var(--border);
-  border-radius:13px;
-  background:var(--panel);
-}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{padding:15px;border:1px solid var(--border);border-radius:13px;background:var(--panel)}
 .stat strong{display:block;color:var(--red2);font-size:22px}
 .stat span{font-size:12px;color:var(--muted)}
-.section-title{
-  font-size:17px;
-  margin:25px 0 13px;
-}
-.search{
-  width:100%;
-  padding:14px 15px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:var(--panel);
-  color:white;
-  outline:none;
-  margin-bottom:13px;
-}
+.section-title{font-size:17px;margin:25px 0 13px}
+.search{width:100%;padding:14px 15px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:white;outline:none;margin-bottom:13px}
 .search:focus,input:focus,select:focus,textarea:focus{border-color:var(--red)}
-.filters,.th-filters{
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  padding:2px 0 12px;
-  scrollbar-width:thin;
-}
-.filter-btn,.th-btn{
-  flex-shrink:0;
-  border:1px solid var(--border);
-  background:var(--panel);
-  color:#ccc;
-  border-radius:9px;
-  padding:10px 13px;
-  font-size:13px;
-}
-.filter-btn.active,.th-btn.active{
-  background:var(--red);
-  border-color:var(--red);
-  color:white;
-}
-.toolbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:12px 0;
-}
-select,input,textarea{
-  background:#101010;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:12px;
-  width:100%;
-  outline:none;
-}
+.filters,.th-filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
+.filter-btn,.th-btn{flex-shrink:0;border:1px solid var(--border);background:var(--panel);color:#ccc;border-radius:9px;padding:10px 13px;font-size:13px}
+.filter-btn.active,.th-btn.active{background:var(--red);border-color:var(--red);color:white}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}
+select,input,textarea{background:#101010;color:white;border:1px solid var(--border);border-radius:9px;padding:12px;width:100%;outline:none}
 .toolbar select{width:auto;min-width:150px}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
-  gap:14px;
-}
-.card{
-  overflow:hidden;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-}
-.card img{
-  width:100%;
-  aspect-ratio:16/10;
-  object-fit:cover;
-  display:block;
-  background:#222;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.card{overflow:hidden;background:var(--panel);border:1px solid var(--border);border-radius:15px}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#222}
 .card-content{padding:14px}
 .card h3{margin:0 0 8px;font-size:16px}
-.meta{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-  margin-bottom:10px;
-}
-.tag{
-  background:#292020;
-  color:#ff9aa3;
-  border:1px solid #492027;
-  padding:5px 8px;
-  border-radius:6px;
-  font-size:11px;
-}
-.description{
-  color:#aaa;
-  font-size:13px;
-  line-height:1.45;
-  margin:8px 0 12px;
-}
-.btn{
-  border:0;
-  border-radius:9px;
-  padding:11px 14px;
-  color:white;
-  background:var(--red);
-  font-weight:700;
-}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.tag{background:#292020;color:#ff9aa3;border:1px solid #492027;padding:5px 8px;border-radius:6px;font-size:11px}
+.description{color:#aaa;font-size:13px;line-height:1.45;margin:8px 0 12px}
+.btn{border:0;border-radius:9px;padding:11px 14px;color:white;background:var(--red);font-weight:700}
 .btn:hover{background:var(--red2)}
-.btn.secondary{
-  background:#292929;
-  border:1px solid #444;
-}
+.btn.secondary{background:#292929;border:1px solid #444}
 .btn.danger{background:#7d101b}
 .btn.full{width:100%}
-.like-button{
-  width:100%;
-  margin:3px 0 10px;
-  padding:11px;
-  background:#29151a;
-  color:#ff7788;
-  border:1px solid #64212d;
-  border-radius:9px;
-  font-weight:800;
-}
-.like-button.liked{
-  background:#641b29;
-  color:#fff;
-  border-color:#e32636;
-}
+.like-button{width:100%;margin:3px 0 10px;padding:11px;background:#29151a;color:#ff7788;border:1px solid #64212d;border-radius:9px;font-weight:800}
+.like-button.liked{background:#641b29;color:#fff;border-color:#e32636}
 .card-actions{display:flex;gap:7px;flex-wrap:wrap}
 .card-actions .btn{flex:1;font-size:12px;padding:10px 7px}
-.empty{
-  text-align:center;
-  color:#999;
-  padding:35px 10px;
-  border:1px dashed #444;
-  border-radius:13px;
-  grid-column:1/-1;
-}
-.admin-area{
-  margin-top:35px;
-  padding:17px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-}
+.empty{text-align:center;color:#999;padding:35px 10px;border:1px dashed #444;border-radius:13px;grid-column:1/-1}
+.admin-area{margin-top:35px;padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:15px}
 .admin-area h2{margin:0 0 12px;font-size:18px}
-.form-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form-grid .wide{grid-column:1/-1}
-.field label{
-  display:block;
-  color:#bbb;
-  font-size:12px;
-  margin:0 0 6px;
-}
+.field label{display:block;color:#bbb;font-size:12px;margin:0 0 6px}
 .field{margin-bottom:10px}
 .admin-actions{display:flex;gap:8px;flex-wrap:wrap}
 .hidden{display:none!important}
 .status{font-size:13px;color:#aaa;margin-top:10px}
-footer{
-  text-align:center;
-  color:#666;
-  font-size:12px;
-  padding:25px 10px;
-}
+footer{text-align:center;color:#666;font-size:12px;padding:25px 10px}
+
+/* PUANLAMA VE YORUMLAR */
+.rating-summary{display:flex;align-items:center;gap:8px;margin:10px 0 12px;font-size:13px;color:#bbb}
+.stars{color:var(--gold);letter-spacing:2px;font-size:17px}
+.review-toggle{width:100%;padding:10px;background:#211719;border:1px solid #51232b;color:#ff9aa3;border-radius:9px;margin-bottom:10px;font-weight:700}
+.review-area{background:#101010;border:1px solid #333;border-radius:11px;padding:12px;margin:8px 0 12px}
+.review-area h4{margin:0 0 12px;font-size:14px}
+.review-form select{margin-bottom:9px}
+.review-form textarea{resize:vertical;min-height:75px;margin-bottom:9px}
+.review-item{padding:11px 0;border-bottom:1px solid #292929}
+.review-item:last-child{border-bottom:0}
+.review-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.review-date{font-size:11px;color:#777}
+.review-text{font-size:13px;line-height:1.5;color:#ccc;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}
+.review-delete{background:#70131e;color:white;border:0;border-radius:6px;padding:6px 9px;font-size:11px}
+.review-note{font-size:12px;color:#999;line-height:1.5;margin:8px 0}
+.review-success{color:#8bd6a2;font-size:12px;margin-top:8px}
 @media(max-width:600px){
-  .header-inner{align-items:flex-start}
-  .logo h1{font-size:18px}
-  .hero h2{font-size:22px}
-  .stats{gap:7px}
-  .stat{padding:11px}
-  .stat strong{font-size:19px}
-  .form-grid{grid-template-columns:1fr}
-  .form-grid .wide{grid-column:auto}
+.header-inner{align-items:flex-start}
+.logo h1{font-size:18px}
+.hero h2{font-size:22px}
+.stats{gap:7px}
+.stat{padding:11px}
+.stat strong{font-size:19px}
+.form-grid{grid-template-columns:1fr}
+.form-grid .wide{grid-column:auto}
 }
 </style>
 </head>
@@ -262,10 +104,7 @@ footer{
   <div class="header-inner">
     <div class="logo">
       <div class="logo-icon">C</div>
-      <div>
-        <h1>COC BASE</h1>
-        <p>BASE COLLECTION</p>
-      </div>
+      <div><h1>COC BASE</h1><p>BASE COLLECTION</p></div>
     </div>
     <button class="btn secondary" id="adminToggle">Admin</button>
   </div>
@@ -274,7 +113,7 @@ footer{
 <main class="container">
   <section class="hero">
     <h2>En iyi köy düzenlerini keşfet!</h2>
-    <p>Clash of Clans köy düzenlerini keşfet, beğen ve oyununda kullan.</p>
+    <p>Clash of Clans köy düzenlerini keşfet, beğen, puanla ve oyununda kullan.</p>
   </section>
 
   <section class="stats">
@@ -335,16 +174,9 @@ footer{
 
   <section class="admin-area hidden" id="adminPanel">
     <h2>🔐 Yönetici paneli</h2>
-
     <div id="loginArea">
-      <div class="field">
-        <label>E-posta</label>
-        <input id="adminEmail" type="email" placeholder="Admin e-posta">
-      </div>
-      <div class="field">
-        <label>Şifre</label>
-        <input id="adminPassword" type="password" placeholder="Admin şifresi">
-      </div>
+      <div class="field"><label>E-posta</label><input id="adminEmail" type="email" placeholder="Admin e-posta"></div>
+      <div class="field"><label>Şifre</label><input id="adminPassword" type="password" placeholder="Admin şifresi"></div>
       <button class="btn full" id="loginBtn">Giriş yap</button>
     </div>
 
@@ -352,66 +184,29 @@ footer{
       <p style="color:#aaa;font-size:13px">Yönetici olarak giriş yaptın.</p>
       <button class="btn secondary" id="logoutBtn">Çıkış yap</button>
       <hr style="border-color:#333;margin:18px 0">
-
       <h3 id="formTitle">Yeni düzen ekle</h3>
       <form id="baseForm">
         <input type="hidden" id="editId">
-
         <div class="form-grid">
-          <div class="field">
-            <label>Düzen adı</label>
-            <input id="baseTitle" required placeholder="Örn: TH15 Savaş Düzeni">
-          </div>
-
+          <div class="field"><label>Düzen adı</label><input id="baseTitle" required placeholder="Örn: TH15 Savaş Düzeni"></div>
           <div class="field">
             <label>Belediye binası</label>
             <select id="baseTH" required>
               <option value="">TH seç</option>
-              <option value="1">TH1</option><option value="2">TH2</option>
-              <option value="3">TH3</option><option value="4">TH4</option>
-              <option value="5">TH5</option><option value="6">TH6</option>
-              <option value="7">TH7</option><option value="8">TH8</option>
-              <option value="9">TH9</option><option value="10">TH10</option>
-              <option value="11">TH11</option><option value="12">TH12</option>
-              <option value="13">TH13</option><option value="14">TH14</option>
-              <option value="15">TH15</option><option value="16">TH16</option>
-              <option value="17">TH17</option><option value="18">TH18</option>
-              <option value="19">TH19</option>
+              <option value="1">TH1</option><option value="2">TH2</option><option value="3">TH3</option><option value="4">TH4</option><option value="5">TH5</option><option value="6">TH6</option><option value="7">TH7</option><option value="8">TH8</option><option value="9">TH9</option><option value="10">TH10</option><option value="11">TH11</option><option value="12">TH12</option><option value="13">TH13</option><option value="14">TH14</option><option value="15">TH15</option><option value="16">TH16</option><option value="17">TH17</option><option value="18">TH18</option><option value="19">TH19</option>
             </select>
           </div>
-
           <div class="field">
             <label>Kategori</label>
-            <select id="baseCategory" required>
-              <option value="Savaş">Savaş</option>
-              <option value="Kupa">Kupa</option>
-              <option value="Farm">Farm</option>
-              <option value="Anti 3 Yıldız">Anti 3 Yıldız</option>
-              <option value="Trol">Trol</option>
+            <select id="baseCategory">
+              <option value="Savaş">Savaş</option><option value="Kupa">Kupa</option><option value="Farm">Farm</option><option value="Anti 3 Yıldız">Anti 3 Yıldız</option><option value="Trol">Trol</option>
             </select>
           </div>
-
-          <div class="field">
-            <label>Görsel URL (isteğe bağlı)</label>
-            <input id="baseImage" type="url" placeholder="https://...">
-          </div>
-
-          <div class="field wide">
-            <label>Görsel yükle (isteğe bağlı)</label>
-            <input id="imageFile" type="file" accept="image/*">
-          </div>
-
-          <div class="field wide">
-            <label>Oyun paylaşım bağlantısı</label>
-            <input id="baseShare" type="url" required placeholder="https://link.clashofclans.com/...">
-          </div>
-
-          <div class="field wide">
-            <label>Açıklama</label>
-            <textarea id="baseDescription" rows="3" placeholder="Düzen hakkında bilgi..."></textarea>
-          </div>
+          <div class="field"><label>Görsel URL (isteğe bağlı)</label><input id="baseImage" type="url" placeholder="https://..."></div>
+          <div class="field wide"><label>Görsel yükle (isteğe bağlı)</label><input id="imageFile" type="file" accept="image/*"></div>
+          <div class="field wide"><label>Oyun paylaşım bağlantısı</label><input id="baseShare" type="url" required placeholder="https://link.clashofclans.com/..."></div>
+          <div class="field wide"><label>Açıklama</label><textarea id="baseDescription" rows="3" placeholder="Düzen hakkında bilgi..."></textarea></div>
         </div>
-
         <div class="admin-actions">
           <button class="btn" type="submit" id="saveBaseBtn">Düzeni kaydet</button>
           <button class="btn secondary hidden" type="button" id="cancelEditBtn">Düzenlemeyi iptal et</button>
@@ -427,314 +222,354 @@ footer{
 <script>
 "use strict";
 
-/* SUPABASE AYARLARI */
 const SUPABASE_URL = "https://mvqtkqlwxawnjzzagchd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_pRvPTfsGWt8bR-2z223QSw_oFP-ENfm";
 
-let db = null;
-let bases = [];
-let currentCategory = "Tümü";
-let currentTH = 0;
-let isAdmin = false;
-let likeCounts = new Map();
-let likedBases = new Set();
-let likeBusy = new Set();
+let db=null,bases=[],currentCategory="Tümü",currentTH=0,isAdmin=false;
+let likeCounts=new Map(),likedBases=new Set(),likeBusy=new Set();
+let reviewsByBase=new Map(),reviewOpen=new Set(),reviewBusy=new Set();
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
+  return String(value??"").replace(/[&<>"']/g,char=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 }
 
 function getVisitorId(){
-  let id = localStorage.getItem("coc_visitor_id");
+  let id=localStorage.getItem("coc_visitor_id");
   if(!id){
-    id = crypto.randomUUID
-      ? crypto.randomUUID()
-      : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{
-          const r=Math.random()*16|0;
-          return (c==="x"?r:(r&3|8)).toString(16);
-        });
+    id=crypto.randomUUID?crypto.randomUUID():
+      "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{
+        const r=Math.random()*16|0;
+        return (c==="x"?r:(r&3|8)).toString(16);
+      });
     localStorage.setItem("coc_visitor_id",id);
   }
   return id;
 }
+const visitorId=getVisitorId();
+function setStatus(message){$("adminStatus").textContent=message}
 
-const visitorId = getVisitorId();
-
-function setStatus(message){
-  $("adminStatus").textContent = message;
-}
-
-/* VERİLERİ YÜKLE */
+/* DÜZENLER */
 async function loadBases(){
-  $("baseGrid").innerHTML = '<div class="empty">Düzenler yükleniyor...</div>';
-
-  const {data,error} = await db
-    .from("coc_bases")
-    .select("*")
-    .order("created_at",{ascending:false});
-
+  $("baseGrid").innerHTML='<div class="empty">Düzenler yükleniyor...</div>';
+  const {data,error}=await db.from("coc_bases").select("*").order("created_at",{ascending:false});
   if(error){
     console.error(error);
-    $("baseGrid").innerHTML =
-      '<div class="empty">Düzenler yüklenemedi: '+escapeHTML(error.message)+'</div>';
+    $("baseGrid").innerHTML='<div class="empty">Düzenler yüklenemedi: '+escapeHTML(error.message)+'</div>';
     return;
   }
-
-  bases = data || [];
-  await loadLikes();
+  bases=data||[];
+  await Promise.all([loadLikes(),loadReviews()]);
   render();
 }
 
-/* BEĞENİLERİ YÜKLE */
+/* BEĞENİLER */
 async function loadLikes(){
-  likeCounts.clear();
-  likedBases.clear();
-
-  if(!bases.length){
-    updateStats();
-    return;
-  }
-
-  const ids = bases.map(base=>base.id);
-
-  const {data,error} = await db
-    .from("coc_base_likes")
-    .select("base_id,visitor_id")
-    .in("base_id",ids);
-
-  if(error){
-    console.error("Beğeniler yüklenemedi:",error);
-    updateStats();
-    return;
-  }
-
+  likeCounts.clear();likedBases.clear();
+  if(!bases.length){updateStats();return}
+  const {data,error}=await db.from("coc_base_likes").select("base_id,visitor_id").in("base_id",bases.map(b=>b.id));
+  if(error){console.error(error);updateStats();return}
   (data||[]).forEach(item=>{
-    likeCounts.set(
-      item.base_id,
-      (likeCounts.get(item.base_id)||0)+1
-    );
-
-    if(item.visitor_id===visitorId){
-      likedBases.add(item.base_id);
-    }
+    likeCounts.set(item.base_id,(likeCounts.get(item.base_id)||0)+1);
+    if(item.visitor_id===visitorId)likedBases.add(item.base_id);
   });
-
   updateStats();
 }
 
-/* BEĞENİ EKLE / GERİ AL */
 async function toggleLike(id){
-  if(likeBusy.has(id)) return;
+  if(likeBusy.has(id))return;
   likeBusy.add(id);
-
-  const alreadyLiked = likedBases.has(id);
-  let result;
-
-  if(alreadyLiked){
-    result = await db
-      .from("coc_base_likes")
-      .delete()
-      .eq("base_id",id)
-      .eq("visitor_id",visitorId);
-  }else{
-    result = await db
-      .from("coc_base_likes")
-      .insert({base_id:id,visitor_id:visitorId});
-  }
-
+  const already=likedBases.has(id);
+  const result=already
+    ?await db.from("coc_base_likes").delete().eq("base_id",id).eq("visitor_id",visitorId)
+    :await db.from("coc_base_likes").insert({base_id:id,visitor_id:visitorId});
   likeBusy.delete(id);
+  if(result.error){alert("Beğeni işlemi yapılamadı: "+result.error.message);return}
+  await loadLikes();render();
+}
 
-  if(result.error){
-    alert("Beğeni işlemi yapılamadı: "+result.error.message);
+/* YORUMLAR VE PUANLAR */
+async function loadReviews(){
+  reviewsByBase.clear();
+  if(!bases.length)return;
+
+  const {data,error}=await db.from("coc_base_reviews")
+    .select("id,base_id,visitor_id,rating,comment,created_at")
+    .in("base_id",bases.map(b=>b.id))
+    .order("created_at",{ascending:false});
+
+  if(error){
+    console.error("Yorumlar yüklenemedi:",error);
     return;
   }
 
-  await loadLikes();
-  render();
+  (data||[]).forEach(review=>{
+    if(!reviewsByBase.has(review.base_id))reviewsByBase.set(review.base_id,[]);
+    reviewsByBase.get(review.base_id).push(review);
+  });
 }
 
-function updateStats(){
-  $("totalBases").textContent = bases.length;
+function getReviewStats(id){
+  const reviews=reviewsByBase.get(id)||[];
+  if(!reviews.length)return {average:0,count:0};
+  const total=reviews.reduce((sum,r)=>sum+Number(r.rating),0);
+  return {average:total/reviews.length,count:reviews.length};
+}
 
-  let total = 0;
-  let popular = 0;
+function formatDate(date){
+  if(!date)return "";
+  const parsed=new Date(date);
+  if(Number.isNaN(parsed.getTime()))return "";
+  return new Intl.DateTimeFormat("tr-TR",{dateStyle:"medium"}).format(parsed);
+}
 
-  likeCounts.forEach(count=>{
-    total += count;
-    if(count>0) popular++;
+function stars(value){
+  const rounded=Math.round(Number(value)||0);
+  return "★".repeat(rounded)+"☆".repeat(5-rounded);
+}
+
+async function submitReview(baseId,form){
+  if(reviewBusy.has(baseId))return;
+  const existing=(reviewsByBase.get(baseId)||[]).some(r=>r.visitor_id===visitorId);
+  if(existing){
+    alert("Bu düzen için zaten puan gönderdin.");
+    return;
+  }
+
+  const rating=Number(form.querySelector('[name="rating"]').value);
+  const comment=form.querySelector('[name="comment"]').value.trim();
+
+  if(!Number.isInteger(rating)||rating<1||rating>5){
+    alert("Lütfen 1 ile 5 arasında yıldız seç.");
+    return;
+  }
+  if(comment.length>500){
+    alert("Yorum en fazla 500 karakter olabilir.");
+    return;
+  }
+
+  reviewBusy.add(baseId);
+  const button=form.querySelector("button[type=submit]");
+  button.disabled=true;
+  button.textContent="Gönderiliyor...";
+
+  const {error}=await db.from("coc_base_reviews").insert({
+    base_id:baseId,
+    visitor_id:visitorId,
+    rating,
+    comment:comment||null
   });
 
-  $("totalLikes").textContent = total;
-  $("popularCount").textContent = popular;
+  reviewBusy.delete(baseId);
+
+  if(error){
+    button.disabled=false;
+    button.textContent="Puanı ve yorumu gönder";
+    alert("Gönderilemedi: "+error.message);
+    return;
+  }
+
+  await loadReviews();
+  render();
+  alert("Puanın ve yorumun gönderildi. Teşekkürler!");
+}
+
+/* İSTATİSTİKLER */
+function updateStats(){
+  $("totalBases").textContent=bases.length;
+  let total=0,popular=0;
+  likeCounts.forEach(count=>{total+=count;if(count>0)popular++});
+  $("totalLikes").textContent=total;
+  $("popularCount").textContent=popular;
 }
 
 /* GALERİ */
 function render(){
-  const search = $("searchInput").value.trim().toLocaleLowerCase("tr");
-  let list = [...bases];
+  const search=$("searchInput").value.trim().toLocaleLowerCase("tr");
+  let list=[...bases];
 
-  if(currentCategory==="Popüler"){
-    list = list.filter(base=>(likeCounts.get(base.id)||0)>0);
-  }else if(currentCategory!=="Tümü"){
-    list = list.filter(base=>base.category===currentCategory);
-  }
+  if(currentCategory==="Popüler")list=list.filter(b=>(likeCounts.get(b.id)||0)>0);
+  else if(currentCategory!=="Tümü")list=list.filter(b=>b.category===currentCategory);
 
-  if(currentTH){
-    list = list.filter(base=>Number(base.town_hall)===currentTH);
-  }
+  if(currentTH)list=list.filter(b=>Number(b.town_hall)===currentTH);
 
-  if(search){
-    list = list.filter(base=>
-      String(base.title||"").toLocaleLowerCase("tr").includes(search) ||
-      String(base.description||"").toLocaleLowerCase("tr").includes(search) ||
-      String(base.category||"").toLocaleLowerCase("tr").includes(search)
-    );
-  }
+  if(search)list=list.filter(b=>
+    String(b.title||"").toLocaleLowerCase("tr").includes(search)||
+    String(b.description||"").toLocaleLowerCase("tr").includes(search)||
+    String(b.category||"").toLocaleLowerCase("tr").includes(search)
+  );
 
-  const sort = $("sortSelect").value;
-  if(sort==="popular"){
-    list.sort((a,b)=>
-      (likeCounts.get(b.id)||0)-(likeCounts.get(a.id)||0)
-    );
-  }else if(sort==="old"){
-    list.reverse();
-  }
+  const sort=$("sortSelect").value;
+  if(sort==="popular")list.sort((a,b)=>(likeCounts.get(b.id)||0)-(likeCounts.get(a.id)||0));
+  else if(sort==="old")list.reverse();
 
-  $("resultCount").textContent = list.length+" düzen bulundu";
+  $("resultCount").textContent=list.length+" düzen bulundu";
 
   if(!list.length){
-    $("baseGrid").innerHTML =
-      '<div class="empty">Bu filtrede henüz düzen bulunmuyor.</div>';
-    updateStats();
-    return;
+    $("baseGrid").innerHTML='<div class="empty">Bu filtrede henüz düzen bulunmuyor.</div>';
+    updateStats();return;
   }
 
-  $("baseGrid").innerHTML = list.map(base=>{
-    const liked = likedBases.has(base.id);
-    const count = likeCounts.get(base.id)||0;
-    const image = base.image_url
-      ? escapeHTML(base.image_url)
-      : "";
+  $("baseGrid").innerHTML=list.map(base=>{
+    const liked=likedBases.has(base.id);
+    const count=likeCounts.get(base.id)||0;
+    const image=base.image_url?escapeHTML(base.image_url):"";
+    const reviews=reviewsByBase.get(base.id)||[];
+    const stats=getReviewStats(base.id);
+    const alreadyReviewed=reviews.some(r=>r.visitor_id===visitorId);
+    const opened=reviewOpen.has(base.id);
 
     return `
-      <article class="card">
-        ${image
-          ? `<img src="${image}" alt="${escapeHTML(base.title)}" loading="lazy" onerror="this.style.display='none'">`
-          : `<div style="aspect-ratio:16/10;background:#242424;display:grid;place-items:center;color:#777">Görsel yok</div>`
-        }
-        <div class="card-content">
-          <h3>${escapeHTML(base.title)}</h3>
-          <div class="meta">
-            <span class="tag">TH${escapeHTML(base.town_hall)}</span>
-            <span class="tag">${escapeHTML(base.category)}</span>
-          </div>
-          ${base.description
-            ? `<p class="description">${escapeHTML(base.description)}</p>`
-            : ""}
-          <button class="like-button ${liked?"liked":""}" data-like="${escapeHTML(base.id)}">
-            ${liked?"❤️ Beğendin":"♡ Beğen"} · ${count}
-          </button>
-          <div class="card-actions">
-            <button class="btn" data-open="${escapeHTML(base.id)}">Oyunda aç</button>
-            ${isAdmin ? `
-              <button class="btn secondary" data-edit="${escapeHTML(base.id)}">Düzenle</button>
-              <button class="btn danger" data-delete="${escapeHTML(base.id)}">Sil</button>
-            `:""}
-          </div>
+    <article class="card">
+      ${image
+        ?`<img src="${image}" alt="${escapeHTML(base.title)}" loading="lazy" onerror="this.style.display='none'">`
+        :`<div style="aspect-ratio:16/10;background:#242424;display:grid;place-items:center;color:#777">Görsel yok</div>`}
+      <div class="card-content">
+        <h3>${escapeHTML(base.title)}</h3>
+        <div class="meta">
+          <span class="tag">TH${escapeHTML(base.town_hall)}</span>
+          <span class="tag">${escapeHTML(base.category)}</span>
         </div>
-      </article>
-    `;
+        ${base.description?`<p class="description">${escapeHTML(base.description)}</p>`:""}
+
+        <div class="rating-summary">
+          <span class="stars">${stats.count?stars(stats.average):"☆☆☆☆☆"}</span>
+          <span>${stats.count?stats.average.toFixed(1)+" / 5":"Henüz puan yok"}</span>
+          <span>(${stats.count} değerlendirme)</span>
+        </div>
+
+        <button class="like-button ${liked?"liked":""}" data-like="${escapeHTML(base.id)}">
+          ${liked?"❤️ Beğendin":"♡ Beğen"} · ${count}
+        </button>
+
+        <button class="review-toggle" data-review-toggle="${escapeHTML(base.id)}">
+          ⭐ Puan ver / Yorumlar (${reviews.length})
+        </button>
+
+        ${opened?`
+          <div class="review-area">
+            <h4>⭐ Bu düzeni değerlendir</h4>
+            ${alreadyReviewed
+              ?`<p class="review-note">Bu tarayıcıdan bu düzen için zaten puan gönderdin.</p>`
+              :`<form class="review-form" data-review-form="${escapeHTML(base.id)}">
+                  <select name="rating" required>
+                    <option value="">Yıldız seç</option>
+                    <option value="5">★★★★★ - Çok iyi</option>
+                    <option value="4">★★★★☆ - İyi</option>
+                    <option value="3">★★★☆☆ - Orta</option>
+                    <option value="2">★★☆☆☆ - Kötü</option>
+                    <option value="1">★☆☆☆☆ - Çok kötü</option>
+                  </select>
+                  <textarea name="comment" maxlength="500" placeholder="Yorumunu yaz (isteğe bağlı)..."></textarea>
+                  <button class="btn full" type="submit">Puanı ve yorumu gönder</button>
+                </form>`
+            }
+
+            <h4 style="margin-top:18px">💬 Kullanıcı yorumları</h4>
+            ${reviews.length?reviews.map(review=>`
+              <div class="review-item">
+                <div class="review-head">
+                  <span class="stars">${stars(review.rating)}</span>
+                  <span class="review-date">${escapeHTML(formatDate(review.created_at))}</span>
+                </div>
+                ${review.comment?`<p class="review-text">${escapeHTML(review.comment)}</p>`:`<p class="review-note">Yalnızca yıldız puanı verildi.</p>`}
+                ${isAdmin?`<button class="review-delete" data-review-delete="${escapeHTML(review.id)}">Yorumu sil</button>`:""}
+              </div>
+            `).join(""):`<p class="review-note">Henüz yorum yapılmamış. İlk değerlendirmeyi sen yap!</p>`}
+          </div>
+        `:""}
+
+        <div class="card-actions">
+          <button class="btn" data-open="${escapeHTML(base.id)}">Oyunda aç</button>
+          ${isAdmin?`
+            <button class="btn secondary" data-edit="${escapeHTML(base.id)}">Düzenle</button>
+            <button class="btn danger" data-delete="${escapeHTML(base.id)}">Sil</button>
+          `:""}
+        </div>
+      </div>
+    </article>`;
   }).join("");
 
   updateStats();
 }
 
-/* KATEGORİ VE FİLTRELER */
+/* FİLTRELER */
 $("categoryFilters").addEventListener("click",event=>{
-  const button = event.target.closest("[data-category]");
+  const button=event.target.closest("[data-category]");
   if(!button)return;
-
-  currentCategory = button.dataset.category;
-
-  document.querySelectorAll(".filter-btn").forEach(item=>
-    item.classList.toggle("active",item===button)
-  );
-
+  currentCategory=button.dataset.category;
+  document.querySelectorAll(".filter-btn").forEach(item=>item.classList.toggle("active",item===button));
   render();
 });
 
 $("thFilters").addEventListener("click",event=>{
-  const button = event.target.closest("[data-th]");
+  const button=event.target.closest("[data-th]");
   if(!button)return;
-
-  currentTH = Number(button.dataset.th);
-
-  document.querySelectorAll(".th-btn").forEach(item=>
-    item.classList.toggle("active",item===button)
-  );
-
+  currentTH=Number(button.dataset.th);
+  document.querySelectorAll(".th-btn").forEach(item=>item.classList.toggle("active",item===button));
   render();
 });
 
 $("searchInput").addEventListener("input",render);
 $("sortSelect").addEventListener("change",render);
 
-/* KART BUTONLARI */
+/* KART İŞLEMLERİ */
 $("baseGrid").addEventListener("click",async event=>{
-  const likeButton = event.target.closest("[data-like]");
-  const openButton = event.target.closest("[data-open]");
-  const editButton = event.target.closest("[data-edit]");
-  const deleteButton = event.target.closest("[data-delete]");
+  const like=event.target.closest("[data-like]");
+  const open=event.target.closest("[data-open]");
+  const edit=event.target.closest("[data-edit]");
+  const del=event.target.closest("[data-delete]");
+  const toggle=event.target.closest("[data-review-toggle]");
+  const reviewDel=event.target.closest("[data-review-delete]");
 
-  if(likeButton){
-    await toggleLike(likeButton.dataset.like);
+  if(like){await toggleLike(like.dataset.like);return}
+
+  if(toggle){
+    const id=toggle.dataset.reviewToggle;
+    if(reviewOpen.has(id))reviewOpen.delete(id);
+    else reviewOpen.add(id);
+    render();return;
+  }
+
+  if(reviewDel){
+    if(!isAdmin)return;
+    if(!confirm("Bu yorumu silmek istiyor musun?"))return;
+    const {error}=await db.from("coc_base_reviews").delete().eq("id",reviewDel.dataset.reviewDelete);
+    if(error){alert("Yorum silinemedi: "+error.message);return}
+    await loadReviews();render();return;
+  }
+
+  if(open){
+    const base=bases.find(item=>item.id===open.dataset.open);
+    if(base?.share_url)window.location.href=base.share_url;
     return;
   }
-
-  if(openButton){
-    const base = bases.find(item=>item.id===openButton.dataset.open);
-    if(base?.share_url){
-      window.location.href = base.share_url;
-    }
-    return;
-  }
-
-  if(editButton){
-    editBase(editButton.dataset.edit);
-    return;
-  }
-
-  if(deleteButton){
-    deleteBase(deleteButton.dataset.delete);
-  }
+  if(edit){editBase(edit.dataset.edit);return}
+  if(del)deleteBase(del.dataset.delete);
 });
 
-/* ADMIN PANELİ */
+$("baseGrid").addEventListener("submit",async event=>{
+  const form=event.target.closest("[data-review-form]");
+  if(!form)return;
+  event.preventDefault();
+  await submitReview(form.dataset.reviewForm,form);
+});
+
+/* ADMIN */
 $("adminToggle").addEventListener("click",()=>{
   $("adminPanel").classList.toggle("hidden");
   $("adminPanel").scrollIntoView({behavior:"smooth",block:"start"});
 });
 
 async function checkAdmin(){
-  const {data:{user}} = await db.auth.getUser();
-
-  if(!user){
-    isAdmin = false;
-    showAdminState(false);
-    render();
-    return;
-  }
-
-  const {data,error} = await db.rpc("is_coc_admin");
-
-  isAdmin = !error && data===true;
-
-  showAdminState(isAdmin);
-  render();
+  const {data:{user}}=await db.auth.getUser();
+  if(!user){isAdmin=false;showAdminState(false);render();return}
+  const {data,error}=await db.rpc("is_coc_admin");
+  isAdmin=!error&&data===true;
+  showAdminState(isAdmin);render();
 }
 
 function showAdminState(admin){
@@ -742,201 +577,121 @@ function showAdminState(admin){
   $("adminControls").classList.toggle("hidden",!admin);
 }
 
-/* GİRİŞ */
 $("loginBtn").addEventListener("click",async()=>{
-  const email = $("adminEmail").value.trim();
-  const password = $("adminPassword").value;
-
-  if(!email || !password){
-    alert("E-posta ve şifre gir.");
-    return;
-  }
-
-  $("loginBtn").disabled = true;
-  $("loginBtn").textContent = "Giriş yapılıyor...";
-
-  const {error} = await db.auth.signInWithPassword({
-    email,password
-  });
-
-  $("loginBtn").disabled = false;
-  $("loginBtn").textContent = "Giriş yap";
-
-  if(error){
-    alert("Giriş başarısız: "+error.message);
-    return;
-  }
-
+  const email=$("adminEmail").value.trim();
+  const password=$("adminPassword").value;
+  if(!email||!password){alert("E-posta ve şifre gir.");return}
+  $("loginBtn").disabled=true;
+  $("loginBtn").textContent="Giriş yapılıyor...";
+  const {error}=await db.auth.signInWithPassword({email,password});
+  $("loginBtn").disabled=false;
+  $("loginBtn").textContent="Giriş yap";
+  if(error){alert("Giriş başarısız: "+error.message);return}
   await checkAdmin();
-
   if(!isAdmin){
     alert("Bu hesap yönetici olarak yetkilendirilmemiş.");
-    await db.auth.signOut();
-    return;
+    await db.auth.signOut();return;
   }
-
   alert("Yönetici girişi başarılı.");
 });
 
-/* ÇIKIŞ */
 $("logoutBtn").addEventListener("click",async()=>{
-  await db.auth.signOut();
-  isAdmin = false;
-  showAdminState(false);
-  render();
+  await db.auth.signOut();isAdmin=false;showAdminState(false);render();
 });
 
-/* GÖRSEL YÜKLE */
+/* GÖRSEL YÜKLEME */
 async function uploadImage(file){
-  const extension = file.name.split(".").pop().toLowerCase();
-  const fileName = Date.now()+"-"+Math.random().toString(36).slice(2)+"."+extension;
-  const path = fileName;
-
-  const {error} = await db.storage
-    .from("coc-images")
-    .upload(path,file,{upsert:false});
-
-  if(error) throw error;
-
-  const {data} = db.storage
-    .from("coc-images")
-    .getPublicUrl(path);
-
+  const extension=file.name.split(".").pop().toLowerCase();
+  const fileName=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+extension;
+  const {error}=await db.storage.from("coc-images").upload(fileName,file,{upsert:false});
+  if(error)throw error;
+  const {data}=db.storage.from("coc-images").getPublicUrl(fileName);
   return data.publicUrl;
 }
 
-/* DÜZEN KAYDET */
+/* DÜZEN KAYDETME */
 $("baseForm").addEventListener("submit",async event=>{
   event.preventDefault();
+  if(!isAdmin){alert("Bu işlem için admin girişi gerekli.");return}
 
-  if(!isAdmin){
-    alert("Bu işlem için admin girişi gerekli.");
-    return;
-  }
-
-  const id = $("editId").value;
-  let imageUrl = $("baseImage").value.trim();
-  const file = $("imageFile").files[0];
-
-  const saveButton = $("saveBaseBtn");
-  saveButton.disabled = true;
-  saveButton.textContent = "Kaydediliyor...";
+  const id=$("editId").value;
+  let imageUrl=$("baseImage").value.trim();
+  const file=$("imageFile").files[0];
+  const saveButton=$("saveBaseBtn");
+  saveButton.disabled=true;saveButton.textContent="Kaydediliyor...";
   setStatus("İşlem devam ediyor...");
 
   try{
-    if(file){
-      imageUrl = await uploadImage(file);
-    }
-
-    const payload = {
+    if(file)imageUrl=await uploadImage(file);
+    const payload={
       title:$("baseTitle").value.trim(),
       town_hall:Number($("baseTH").value),
       category:$("baseCategory").value,
-      image_url:imageUrl || null,
+      image_url:imageUrl||null,
       share_url:$("baseShare").value.trim(),
       description:$("baseDescription").value.trim()
     };
+    const result=id
+      ?await db.from("coc_bases").update(payload).eq("id",id)
+      :await db.from("coc_bases").insert(payload);
 
-    let result;
-
-    if(id){
-      result = await db
-        .from("coc_bases")
-        .update(payload)
-        .eq("id",id);
-    }else{
-      result = await db
-        .from("coc_bases")
-        .insert(payload);
-    }
-
-    if(result.error) throw result.error;
-
+    if(result.error)throw result.error;
     setStatus(id?"Düzen güncellendi.":"Yeni düzen eklendi.");
-    resetForm();
-    await loadBases();
-
+    resetForm();await loadBases();
   }catch(error){
-    console.error(error);
-    setStatus("Hata: "+error.message);
+    console.error(error);setStatus("Hata: "+error.message);
     alert("Kaydetme hatası: "+error.message);
   }finally{
-    saveButton.disabled = false;
-    saveButton.textContent = "Düzeni kaydet";
+    saveButton.disabled=false;saveButton.textContent="Düzeni kaydet";
   }
 });
 
-/* DÜZENLE */
 function editBase(id){
-  const base = bases.find(item=>item.id===id);
+  const base=bases.find(item=>item.id===id);
   if(!base)return;
-
-  $("editId").value = base.id;
-  $("baseTitle").value = base.title||"";
-  $("baseTH").value = base.town_hall;
-  $("baseCategory").value = base.category||"Savaş";
-  $("baseImage").value = base.image_url||"";
-  $("baseShare").value = base.share_url||"";
-  $("baseDescription").value = base.description||"";
-
-  $("formTitle").textContent = "Düzeni düzenle";
-  $("saveBaseBtn").textContent = "Değişiklikleri kaydet";
+  $("editId").value=base.id;
+  $("baseTitle").value=base.title||"";
+  $("baseTH").value=base.town_hall;
+  $("baseCategory").value=base.category||"Savaş";
+  $("baseImage").value=base.image_url||"";
+  $("baseShare").value=base.share_url||"";
+  $("baseDescription").value=base.description||"";
+  $("formTitle").textContent="Düzeni düzenle";
+  $("saveBaseBtn").textContent="Değişiklikleri kaydet";
   $("cancelEditBtn").classList.remove("hidden");
-
   $("adminPanel").scrollIntoView({behavior:"smooth"});
 }
 
-/* DÜZENLEMEYİ İPTAL ET */
 function resetForm(){
   $("baseForm").reset();
-  $("editId").value = "";
-  $("formTitle").textContent = "Yeni düzen ekle";
-  $("saveBaseBtn").textContent = "Düzeni kaydet";
+  $("editId").value="";
+  $("formTitle").textContent="Yeni düzen ekle";
+  $("saveBaseBtn").textContent="Düzeni kaydet";
   $("cancelEditBtn").classList.add("hidden");
 }
-
 $("cancelEditBtn").addEventListener("click",resetForm);
 
-/* SİL */
 async function deleteBase(id){
   if(!isAdmin)return;
-
-  const base = bases.find(item=>item.id===id);
+  const base=bases.find(item=>item.id===id);
   if(!base)return;
-
   if(!confirm('"'+base.title+'" düzenini silmek istiyor musun?'))return;
-
-  const {error} = await db
-    .from("coc_bases")
-    .delete()
-    .eq("id",id);
-
-  if(error){
-    alert("Silinemedi: "+error.message);
-    return;
-  }
-
+  const {error}=await db.from("coc_bases").delete().eq("id",id);
+  if(error){alert("Silinemedi: "+error.message);return}
   await loadBases();
 }
 
 /* BAŞLAT */
 async function start(){
   if(!window.supabase){
-    $("baseGrid").innerHTML =
-      '<div class="empty">Supabase bağlantı kütüphanesi yüklenemedi. Sayfayı yenile.</div>';
+    $("baseGrid").innerHTML='<div class="empty">Supabase bağlantı kütüphanesi yüklenemedi. Sayfayı yenile.</div>';
     return;
   }
-
-  db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   await checkAdmin();
   await loadBases();
-
-  db.auth.onAuthStateChange(()=>{
-    setTimeout(checkAdmin,0);
-  });
+  db.auth.onAuthStateChange(()=>{setTimeout(checkAdmin,0)});
 }
-
 start();
 </script>
 </body>
