@@ -1,391 +1,233 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0a0d">
-<title>COC BASE — Premium Collection</title>
-<meta name="description" content="Clash of Clans köy düzenlerini keşfet, değerlendir ve favorilerine ekle.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b090b">
+<title>COC BASE — Command Center</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
- --bg:#0b0a0d;--surface:#141218;--surface2:#1d1920;
- --red:#d52c43;--red2:#fa5265;--gold:#d9b16d;
- --white:#f8f4ef;--muted:#a49ba3;--line:#342d35;
-}
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b090b;--panel:#151116;--line:#352832;--red:#e9364b;--red2:#ff6672;--gold:#e8bb72;--text:#f7f0f3;--muted:#a99ca5}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:1px solid #e64b5d;background:linear-gradient(135deg,#e33349,#a91830);color:white;padding:11px 16px;border-radius:11px;font-weight:800;transition:.2s}
-button:hover{filter:brightness(1.13);transform:translateY(-2px)}
-button.secondary{background:#25212a;border:1px solid #423943;box-shadow:none}
-button:disabled{opacity:.5}
-a{color:var(--gold)}
-header{position:sticky;top:0;z-index:20;background:#100e13ed;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
-.header{max-width:1280px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:25px;font-weight:1000;letter-spacing:2px}
-.logo span{color:var(--red2)}
-.header-actions{display:flex;gap:8px}
-.container{max-width:1280px;margin:auto;padding:22px}
-.hero{position:relative;overflow:hidden;min-height:285px;padding:42px;border:1px solid #9b6a4c55;border-radius:23px;background:radial-gradient(ellipse at 85% 50%,#64202e 0%,transparent 42%),linear-gradient(110deg,#171017,#211018 65%,#35121d);box-shadow:0 24px 65px #0008}
-.hero:after{content:"COC";position:absolute;right:22px;bottom:-70px;font-size:190px;font-weight:1000;letter-spacing:-12px;color:#ffffff08}
-.eyebrow{color:var(--gold);font-weight:900;letter-spacing:3px;font-size:11px}
-.hero h1{position:relative;z-index:1;font-size:clamp(34px,5vw,57px);line-height:1.08;letter-spacing:-2px;max-width:680px;margin:12px 0}
-.hero h1 span{color:var(--gold)}
-.hero p{position:relative;z-index:1;max-width:550px;color:#c8bdc4;line-height:1.8}
-.hero button{position:relative;z-index:2;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:19px 0}
-.stat{padding:19px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#201a22,#131117)}
-.stat small{color:var(--muted)}
-.stat strong{display:block;font-size:28px;color:var(--gold);margin-top:5px}
-.nav{display:flex;gap:8px;overflow:auto;padding:10px;margin:20px 0;background:#141117;border:1px solid var(--line);border-radius:15px}
-.nav button{white-space:nowrap;background:transparent;border-color:transparent;color:#b9afb7;box-shadow:none}
-.nav button.active{background:var(--red);color:white;border-color:#f15b6d}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 16px}
-.section-title h2{margin:0;font-size:25px;letter-spacing:-.5px}
-.section-title small{color:var(--gold);letter-spacing:1px}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px;margin:15px 0}
-input,select,textarea{width:100%;padding:12px 13px;background:#100e14;border:1px solid #3a323c;border-radius:10px;color:white;outline:none;margin:5px 0 13px}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-textarea{min-height:90px;resize:vertical}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(150deg,#211b23,#131117);transition:.22s}
-.card:hover{transform:translateY(-4px);border-color:#a94a5a;box-shadow:0 15px 35px #0006}
-.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#25202a}
-.card-body{padding:15px}
-.card h3{margin:8px 0;font-size:18px}
-.card p{color:#c1b8c0;font-size:13px;line-height:1.6}
-.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#30232b;color:#e6b96f;font-size:11px;font-weight:900;margin:3px 4px 3px 0}
-.card-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
-.card-actions button{flex:1;min-width:90px}
-.favorite{background:#2a2029;border:1px solid #563744}
-.muted{color:var(--muted);font-size:13px}
-.panel{padding:19px;margin:14px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
-.empty{padding:35px 15px;text-align:center;border:1px dashed #4b3c49;border-radius:15px;color:var(--muted);grid-column:1/-1}
-.hidden{display:none!important}
-.modal{position:fixed;inset:0;z-index:60;background:#000c;display:none;align-items:center;justify-content:center;padding:14px}
-.modal.show{display:flex}
-.modal-box{width:min(620px,100%);max-height:90vh;overflow:auto;padding:20px;background:#19151c;border:1px solid #51404a;border-radius:18px}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.modal-head h2{margin:0}
-.close{background:#302832;border:1px solid #51404a;padding:8px 12px}
-.review{padding:12px 0;border-bottom:1px solid var(--line)}
-.stars{color:var(--gold);letter-spacing:2px}
-footer{margin-top:45px;padding:28px 15px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px}
-#toast{position:fixed;z-index:100;bottom:25px;left:50%;transform:translateX(-50%);padding:12px 18px;background:#29222c;border:1px solid #5a4554;border-radius:12px;display:none;max-width:90%;text-align:center}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
-@media(max-width:580px){
- .container{padding:13px}.header{padding:12px}.logo{font-size:21px}
- .hero{padding:27px 20px;min-height:260px}.hero:after{font-size:110px;bottom:-35px}
- .stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.stat small{font-size:11px}
- .grid{grid-template-columns:1fr}.section-title h2{font-size:21px}
- .header-actions button{padding:9px 10px;font-size:12px}
-}
+body{margin:0;background:radial-gradient(ellipse at 75% -20%,#451724 0,transparent 43%),var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid transparent;border-radius:10px;padding:10px 14px;background:var(--red);color:white;font-weight:800}
+button:hover{filter:brightness(1.12)}
+.ghost{background:#241b25;border-color:#443340;color:#eee}
+.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
+.sidebar{height:100vh;position:sticky;top:0;overflow-y:auto;padding:22px 15px;background:#100d11;border-right:1px solid var(--line)}
+.brand{display:flex;gap:11px;align-items:center;padding:5px 8px 22px;border-bottom:1px solid var(--line)}
+.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#ff6370,#9f1830);font:900 24px 'Barlow Condensed'}
+.brand b{font:900 24px 'Barlow Condensed';letter-spacing:1px}
+.brand b span{color:var(--red2)}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
+.section-toggle{width:100%;margin-top:22px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(100deg,#3b1925,#211720);border:1px solid #63303d;padding:13px 14px;text-align:left}
+.section-toggle .left{display:flex;gap:11px;align-items:center;font-weight:900;letter-spacing:1.2px}
+.section-toggle .chevron{font-size:18px;transition:transform .2s}
+.section-toggle[aria-expanded="true"] .chevron{transform:rotate(180deg)}
+.section-menu{display:none;padding:9px 0 2px}
+.section-menu.open{display:grid;gap:4px}
+.section-menu button{display:flex;align-items:center;gap:11px;width:100%;background:transparent;color:#bdb0ba;border:1px solid transparent;text-align:left;padding:10px 12px;font-weight:600}
+.section-menu button:hover,.section-menu button.active{background:#281923;border-color:#4a2937;color:#fff}
+.section-menu button.active{box-shadow:inset 3px 0 var(--red2)}
+.section-menu .ico{width:19px;text-align:center}
+.side-note{margin-top:25px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#21151d}
+.side-note b{font:700 18px 'Barlow Condensed'}
+.side-note p{font-size:11px;color:var(--muted);line-height:1.5}
+main{min-width:0;max-width:1550px;width:100%;margin:auto;padding:0 30px 50px}
+.topbar{height:72px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.crumb{font-size:12px;color:var(--muted)}
+.crumb b{color:#fff}
+.online{font-size:10px;color:#65d5a0;background:#10271e;border:1px solid #28583f;border-radius:30px;padding:7px 10px}
+.hero{margin:25px 0 20px;min-height:250px;position:relative;overflow:hidden;border:1px solid #63303d;border-radius:19px;background:linear-gradient(90deg,#100b10 0%,rgba(17,9,14,.94) 47%,rgba(17,9,14,.32) 100%),url('https://images.unsplash.com/photo-1606503153255-59d8b8b821e8?auto=format&fit=crop&w=1400&q=80') center/cover}
+.hero-content{padding:30px 34px;max-width:660px}
+.eyebrow{font-size:10px;letter-spacing:2.6px;color:var(--gold);font-weight:900}
+.hero h1{font:900 clamp(36px,5vw,58px)/.95 'Barlow Condensed';margin:13px 0}
+.hero h1 span{color:var(--red2)}
+.hero p{color:#c5b7c0;max-width:490px;line-height:1.6}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.stat{background:linear-gradient(145deg,#1d161e,#120f13);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.stat label{font-size:10px;color:var(--muted);letter-spacing:1.2px;font-weight:800}
+.stat strong{display:block;font:800 30px 'Barlow Condensed';margin-top:5px}
+.stat span{font-size:11px;color:#65d5a0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:26px 0 13px}
+.section-head h2{font:800 27px 'Barlow Condensed';margin:0}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.field{background:#171219;color:#fff;border:1px solid #453440;border-radius:9px;padding:10px 12px;min-width:0}
+.toolbar input{width:min(260px,100%)}
+.base-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.base-card{background:linear-gradient(145deg,#1d171f,#131015);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.base-image{height:155px;background:linear-gradient(135deg,#39202b,#17121a);display:grid;place-items:center;color:#8e7584;font:700 20px 'Barlow Condensed';position:relative}
+.base-image img{width:100%;height:100%;object-fit:cover}
+.th-pill{position:absolute;top:10px;left:10px;background:#120d12d9;border:1px solid #6b4654;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:900}
+.base-info{padding:13px}
+.base-info h3{margin:0 0 6px;font-size:15px}
+.base-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.base-actions{display:flex;gap:7px;margin-top:12px}
+.base-actions button{flex:1;padding:9px;font-size:11px}
+.page{display:none}
+.page.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feature-card{background:linear-gradient(145deg,#1d171f,#131015);border:1px solid var(--line);border-radius:15px;padding:16px}
+.feature-card h3{font:700 20px 'Barlow Condensed';margin:9px 0 4px}
+.feature-card p{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+.empty{padding:35px 15px;text-align:center;color:var(--muted);border:1px dashed #493744;border-radius:14px}
+@media(max-width:1000px){.app{grid-template-columns:215px minmax(0,1fr)}main{padding:0 20px 40px}.base-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.app{display:block}.sidebar{position:relative;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:2px 3px 12px}.section-toggle{margin-top:12px}.section-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.section-menu button{font-size:12px;padding:9px 7px}main{padding:0 13px 35px}.topbar{height:55px}.hero{margin-top:15px;min-height:250px}.hero-content{padding:24px 20px}.hero p{font-size:12px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:25px}.base-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.toolbar{width:100%}.toolbar input{flex:1}.online{display:none}}
 </style>
 </head>
 <body>
-<header>
- <div class="header">
-  <div class="logo">COC <span>BASE</span></div>
-  <div class="header-actions">
-   <button class="secondary" onclick="showPage('favorites')">♥ Favoriler</button>
-   <button onclick="openAdmin()">Admin</button>
-  </div>
- </div>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">C</div><div><b>COC <span>BASE</span></b><small>COMMAND CENTER</small></div></div>
+
+  <!-- BÖLÜMLER TUŞU -->
+  <button class="section-toggle" id="sectionsToggle" aria-expanded="false" onclick="toggleSections()">
+    <span class="left"><span>☷</span> BÖLÜMLER</span>
+    <span class="chevron">⌄</span>
+  </button>
+
+  <!-- TUŞA BASINCA AÇILAN KATEGORİLER -->
+  <nav class="section-menu" id="sectionMenu">
+    <button class="active" data-page="home" onclick="showPage('home')">⌂ Genel Bakış</button>
+    <button data-page="bases" onclick="showPage('bases')">🏰 Köy Düzenleri</button>
+    <button data-page="builder" onclick="showPage('builder')">🛠️ İnşaatçı Üssü</button>
+    <button data-page="armies" onclick="showPage('armies')">⚔️ Ordu Düzenleri</button>
+    <button data-page="popular" onclick="showPage('popular')">🔥 Popüler Düzenler</button>
+    <button data-page="favorites" onclick="showPage('favorites')">❤️ Favorilerim</button>
+    <button data-page="compare" onclick="showPage('compare')">⚖️ Düzen Karşılaştır</button>
+    <button data-page="profile" onclick="showPage('profile')">👤 Oyuncu Profili</button>
+    <button data-page="review" onclick="showPage('review')">🔎 Köy İnceleme</button>
+    <button data-page="thguide" onclick="showPage('thguide')">📘 Belediye Rehberi</button>
+    <button data-page="troops" onclick="showPage('troops')">🧙 Birlik Rehberi</button>
+    <button data-page="war" onclick="showPage('war')">🛡️ Savaş Taktikleri</button>
+    <button data-page="clan" onclick="showPage('clan')">🏳️ Klan Merkezi</button>
+    <button data-page="calendar" onclick="showPage('calendar')">🗓️ Gelişim Takvimi</button>
+    <button data-page="leaderboard" onclick="showPage('leaderboard')">🏆 Liderlik Tablosu</button>
+    <button data-page="announcements" onclick="showPage('announcements')">📢 Duyurular</button>
+    <button data-page="magic" onclick="showPage('magic')">✨ Büyülü Eşyalar</button>
+    <button data-page="events" onclick="showPage('events')">🎯 Etkinlik Takvimi</button>
+    <button data-page="calculator" onclick="showPage('calculator')">🧮 Kaynak Hesaplayıcı</button>
+    <button data-page="complaints" onclick="showPage('complaints')">✉️ İstek & Şikâyet</button>
+    <button data-page="admin" onclick="showPage('admin')">⚙️ Admin Paneli</button>
+  </nav>
+
+  <div class="side-note"><b>CLASH READY?</b><p>Köyünü güçlendir, düzenleri keşfet ve savaşta avantaj kazan.</p></div>
+</aside>
+
+<main>
+<header class="topbar">
+  <div class="crumb">COC BASE / <b id="crumbTitle">Genel Bakış</b></div>
+  <span class="online">● SİSTEM AKTİF</span>
 </header>
 
-<main class="container">
- <section class="hero">
-  <div class="eyebrow">THE ULTIMATE BASE COLLECTION</div>
-  <h1>Build your strategy.<br><span>Master your village.</span></h1>
-  <p>En iyi Clash of Clans köy düzenlerini keşfet. Stratejini geliştir, favorilerini oluştur ve savaşlara hazır ol.</p>
-  <button onclick="showPage('bases')">Düzenleri Keşfet →</button>
- </section>
-
- <section class="stats">
-  <div class="stat"><small>TOPLAM DÜZEN</small><strong id="totalBases">0</strong></div>
-  <div class="stat"><small>TOPLAM BEĞENİ</small><strong id="totalLikes">0</strong></div>
-  <div class="stat"><small>FAVORİLERİM</small><strong id="totalFavorites">0</strong></div>
- </section>
-
- <nav class="nav">
-  <button class="active" data-page="bases" onclick="showPage('bases',this)">⌂ Düzenler</button>
-  <button data-page="favorites" onclick="showPage('favorites',this)">♥ Favoriler</button>
-  <button data-page="armies" onclick="showPage('armies',this)">⚔ Ordular</button>
-  <button data-page="builder" onclick="showPage('builder',this)">♜ İnşaatçı Üssü</button>
-  <button data-page="announcements" onclick="showPage('announcements',this)">▣ Duyurular</button>
-  <button data-page="guides" onclick="showPage('guides',this)">✦ Rehber</button>
- </nav>
-
- <section id="page-bases">
-  <div class="section-title"><h2>Keşfedilecek Düzenler</h2><small>BASE COLLECTION</small></div>
-  <div class="filters">
-   <input id="search" placeholder="Düzen ara..." oninput="renderBases()">
-   <select id="thFilter" onchange="renderBases()"><option value="">Tüm TH seviyeleri</option></select>
-   <select id="categoryFilter" onchange="renderBases()">
-    <option value="">Tüm kategoriler</option><option>Savaş</option><option>Kupa</option><option>Farm</option><option>Anti 3 Yıldız</option><option>Trol</option>
-   </select>
-   <select id="sortFilter" onchange="renderBases()">
-    <option value="new">En yeni</option><option value="popular">En beğenilen</option><option value="old">En eski</option>
-   </select>
+<section class="page active" id="page-home">
+  <div class="hero"><div class="hero-content">
+    <div class="eyebrow">THE ULTIMATE BASE COLLECTION</div>
+    <h1>KÖYÜNÜ<br><span>GÜÇLENDİR.</span></h1>
+    <p>En iyi Clash of Clans köy düzenlerini keşfet. Savaş, kupa ve farm için topluluğun paylaştığı düzenleri incele.</p>
+    <div class="hero-actions">
+      <button onclick="showPage('bases')">Düzenleri Keşfet ↗</button>
+      <button class="ghost" onclick="showPage('thguide')">Rehberlere Bak</button>
+    </div>
+  </div></div>
+  <div class="stats">
+    <div class="stat"><label>TOPLAM DÜZEN</label><strong id="statBases">—</strong><span>Paylaşılan köyler</span></div>
+    <div class="stat"><label>TOPLAM BEĞENİ</label><strong id="statLikes">—</strong><span>Topluluk desteği</span></div>
+    <div class="stat"><label>BELEDİYE SEVİYESİ</label><strong>TH 1–19</strong><span>Tüm seviyeler</span></div>
+    <div class="stat"><label>TOPLULUK</label><strong>COC</strong><span>Birlikte daha güçlüyüz</span></div>
   </div>
-  <div id="baseGrid" class="grid"><div class="empty">Düzenler yükleniyor...</div></div>
- </section>
+  <div class="section-head"><div><h2>ÖNE ÇIKAN DÜZENLER</h2><p>Topluluğun paylaştığı son köy düzenleri</p></div><button class="ghost" onclick="showPage('bases')">Tümünü Gör →</button></div>
+  <div class="base-grid" id="homeBases"><div class="empty">Düzenler yükleniyor…</div></div>
+</section>
 
- <section id="page-favorites" class="hidden">
-  <div class="section-title"><h2>♥ Favorilerim</h2></div>
-  <div id="favoriteGrid" class="grid"></div>
- </section>
-
- <section id="page-armies" class="hidden">
-  <div class="section-title"><h2>⚔ Ordu Koleksiyonu</h2></div>
-  <div id="armyGrid" class="grid"></div>
- </section>
-
- <section id="page-builder" class="hidden">
-  <div class="section-title"><h2>♜ İnşaatçı Üssü</h2></div>
-  <div id="builderGrid" class="grid"></div>
- </section>
-
- <section id="page-announcements" class="hidden">
-  <div class="section-title"><h2>▣ Duyurular</h2></div>
-  <div id="announcementList"></div>
- </section>
-
- <section id="page-guides" class="hidden">
-  <div class="section-title"><h2>✦ Rehber Merkezi</h2></div>
-  <div class="panel"><h3>Belediye Binası Rehberi</h3><p class="muted">Belediye binası seviyene uygun savunma ve savaş düzenlerini incele. Savunma binalarını, tuzaklarını ve kaynak depolarını dengeli yerleştir.</p></div>
-  <div class="panel"><h3>Ordu Rehberi</h3><p class="muted">Saldırı ordunu hedefe göre seç. Kupa, savaş ve kaynak saldırıları için farklı birlik kombinasyonlarını değerlendir.</p></div>
-  <div class="panel"><h3>Köy Gelişimi</h3><p class="muted">Laboratuvar, ordu kampları ve temel savunmaları planlı şekilde geliştir.</p></div>
- </section>
-
- <section id="page-admin" class="hidden">
-  <div class="section-title"><h2>Admin Kontrol Merkezi</h2><small>ADMIN ONLY</small></div>
-  <div class="panel">
-   <h3>Yeni Düzen Yayınla</h3>
-   <label>Düzen adı</label><input id="newTitle" placeholder="Örn. TH17 Savaş Düzeni">
-   <label>Belediye binası</label><select id="newTH"></select>
-   <label>Kategori</label><select id="newCategory"><option>Savaş</option><option>Kupa</option><option>Farm</option><option>Anti 3 Yıldız</option><option>Trol</option></select>
-   <label>Görsel URL</label><input id="newImage" placeholder="https://...">
-   <label>Clash paylaşım bağlantısı</label><input id="newShare" placeholder="https://link.clashofclans.com/...">
-   <label>Açıklama</label><textarea id="newDescription"></textarea>
-   <button onclick="addBase()">Düzeni Yayınla</button>
+<section class="page" id="page-bases">
+  <div class="section-head"><div><h2>KÖY DÜZENLERİ</h2><p>Belediye seviyesi ve kategoriye göre düzenleri filtrele.</p></div></div>
+  <div class="toolbar">
+    <input class="field" id="searchBase" placeholder="Düzen ara…" oninput="renderBases()">
+    <select class="field" id="filterTH" onchange="renderBases()"><option value="">Tüm TH seviyeleri</option></select>
+    <select class="field" id="filterCat" onchange="renderBases()"><option value="">Tüm kategoriler</option><option>Savaş</option><option>Kupa</option><option>Farm</option><option>Anti 3 Yıldız</option><option>Trol</option></select>
   </div>
-  <div class="panel">
-   <h3>Bakım Modu</h3>
-   <p class="muted">Bakım ayarını Supabase tablonun gerçek yapısına göre ayrıca yapılandıracağız.</p>
-  </div>
-  <div class="panel">
-   <h3>Duyuru Yayınla</h3>
-   <input id="announcementTitle" placeholder="Duyuru başlığı">
-   <textarea id="announcementContent" placeholder="Duyuru içeriği"></textarea>
-   <button onclick="addAnnouncement()">Duyuruyu Yayınla</button>
-  </div>
- </section>
+  <div style="height:14px"></div><div class="base-grid" id="allBases"><div class="empty">Düzenler yükleniyor…</div></div>
+</section>
+
+<section class="page" id="page-builder"><div class="section-head"><div><h2>İNŞAATÇI ÜSSÜ</h2><p>İnşaatçı üssü düzenleri için ayrı koleksiyon.</p></div></div><div class="empty">İnşaatçı üssü düzenleri bu alanda listelenecek.</div></section>
+<section class="page" id="page-armies"><div class="section-head"><div><h2>ORDU DÜZENLERİ</h2><p>Hazır ordu kompozisyonları ve birlik miktarları.</p></div></div><div class="empty">Ordu düzenleri alanı hazır. Birlik görselleri ve miktarları için tablo bağlantısı gerekiyor.</div></section>
+<section class="page" id="page-popular"><div class="section-head"><div><h2>POPÜLER DÜZENLER</h2><p>Beğeni ve değerlendirmelere göre keşfet.</p></div></div><div class="empty">Popüler sıralaması beğeni verileri bağlandığında gösterilecek.</div></section>
+<section class="page" id="page-favorites"><div class="section-head"><div><h2>FAVORİLERİM ❤️</h2><p>Kaydettiğin düzenler.</p></div></div><div class="base-grid" id="favoriteBases"><div class="empty">Henüz favori düzenin yok.</div></div></section>
+<section class="page" id="page-compare"><div class="section-head"><div><h2>DÜZEN KARŞILAŞTIR</h2><p>İki düzeni yan yana incele.</p></div></div><div class="panel">Karşılaştırma aracı henüz tamamlanmadı.</div></section>
+<section class="page" id="page-profile"><div class="section-head"><div><h2>OYUNCU PROFİLİ</h2><p>Clash of Clans oyuncu etiketi.</p></div></div><div class="panel"><input class="field" placeholder="Oyuncu etiketi: #ABC123"><button onclick="alert('Oyuncu profili API bağlantısı henüz eklenmedi.')">Profili Ara</button></div></section>
+<section class="page" id="page-review"><div class="section-head"><div><h2>KÖY İNCELEME</h2><p>Resmî API'nin sağladığı bilgilerle sınırlıdır.</p></div></div><div class="panel"><input class="field" placeholder="Oyuncu etiketi: #ABC123"><button onclick="alert('Clash API sunucu bağlantısı yapılandırılmadı.')">İncele</button><p class="muted">Resmî API tüm bina seviyelerini ve maksimum seviyeye kalan süreyi sağlamaz. Bu veriler uydurulmaz.</p></div></section>
+<section class="page" id="page-thguide"><div class="section-head"><div><h2>BELEDİYE REHBERİ</h2><p>TH1–TH19 gelişim başlıkları.</p></div></div><div class="feature-grid" id="thTiles"></div></section>
+<section class="page" id="page-troops"><div class="section-head"><div><h2>BİRLİK REHBERİ</h2></div></div><div class="empty">Birlik rehberi içerikleri eklenecek.</div></section>
+<section class="page" id="page-war"><div class="section-head"><div><h2>SAVAŞ TAKTİKLERİ</h2></div></div><div class="empty">Savaş taktikleri rehberleri eklenecek.</div></section>
+<section class="page" id="page-clan"><div class="section-head"><div><h2>KLAN MERKEZİ</h2></div></div><div class="panel">Klan bilgileri ve başvuru alanı.</div></section>
+<section class="page" id="page-calendar"><div class="section-head"><div><h2>GELİŞİM TAKVİMİ</h2></div></div><div class="panel"><input class="field" type="date"><input class="field" placeholder="Yükseltme hedefi"><button onclick="alert('Takvim kaydı için veritabanı bağlantısı gerekir.')">Hedef Ekle</button></div></section>
+<section class="page" id="page-leaderboard"><div class="section-head"><div><h2>LİDERLİK TABLOSU</h2></div></div><div class="empty">Sıralama verileri bağlandığında gösterilecek.</div></section>
+<section class="page" id="page-announcements"><div class="section-head"><div><h2>DUYURULAR</h2></div></div><div class="empty">Henüz yayınlanmış duyuru yok.</div></section>
+<section class="page" id="page-magic"><div class="section-head"><div><h2>BÜYÜLÜ EŞYALAR</h2></div></div><div class="feature-grid"><div class="feature-card"><h3>📖 Kitaplar</h3><p>Yükseltme sürelerini tamamlamaya yardımcı olur.</p></div><div class="feature-card"><h3>🔨 Çekiçler</h3><p>Uygun yükseltmeleri anında tamamlar.</p></div><div class="feature-card"><h3>🧪 İksirler</h3><p>Belirli oyun süreçlerini hızlandırır.</p></div></div></section>
+<section class="page" id="page-events"><div class="section-head"><div><h2>ETKİNLİK TAKVİMİ</h2></div></div><div class="empty">Güncel etkinlik verileri bağlandığında gösterilecek.</div></section>
+<section class="page" id="page-calculator"><div class="section-head"><div><h2>KAYNAK HESAPLAYICI</h2></div></div><div class="panel"><input class="field" id="resOne" type="number" min="0" placeholder="Mevcut kaynak"><input class="field" id="resTwo" type="number" min="0" placeholder="Gereken kaynak"><button onclick="calcResource()">Hesapla</button><p id="calcResult"></p></div></section>
+<section class="page" id="page-complaints"><div class="section-head"><div><h2>İSTEK & ŞİKÂYET</h2></div></div><div class="panel"><h3>LÜTFEN ADMİN İLE İLETİŞİME GEÇİN</h3><p class="muted">İstek ve şikâyetlerin için site yöneticisiyle iletişime geçebilirsin.</p></div></section>
+<section class="page" id="page-admin"><div class="section-head"><div><h2>ADMİN PANELİ</h2></div></div><div class="panel"><p>Admin işlemleri mevcut Supabase kimlik doğrulaması ve yönetici politikalarıyla bağlanmalıdır.</p></div></section>
+
+<footer class="muted" style="padding:35px 0 5px;border-top:1px solid var(--line);margin-top:35px">© 2026 COC BASE · Clash of Clans topluluk projesi</footer>
 </main>
-
-<div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()">
- <div class="modal-box">
-  <div class="modal-head"><h2 id="detailTitle">Düzen Detayı</h2><button class="close" onclick="closeModal()">✕</button></div>
-  <div id="detailContent"></div>
- </div>
 </div>
-
-<div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()">
- <div class="modal-box">
-  <div class="modal-head"><h2>Admin Girişi</h2><button class="close" onclick="closeAdmin()">✕</button></div>
-  <label>E-posta</label><input id="adminEmail" type="email" autocomplete="username">
-  <label>Şifre</label><input id="adminPassword" type="password" autocomplete="current-password">
-  <button onclick="adminLogin()">Giriş Yap</button>
- </div>
-</div>
-<div id="toast"></div>
-<footer>COC BASE · PREMIUM CLASH OF CLANS BASE COLLECTION</footer>
 
 <script>
-const SUPABASE_URL="https://mvqtkqlwxawnjzzagchd.supabase.co";
-const SUPABASE_KEY="sb_publishable_pRvPTfsGWt8bR-2z223QSw_oFP-ENfm";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL='https://mvqtkqlwxawnjzzagchd.supabase.co';
+const SUPABASE_KEY='sb_publishable_pRvPTfsGWt8bR-2z223QSw_oFP-ENfm';
+let db=null,bases=[];
+try{db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){console.warn(e)}
 
-let bases=[],isAdmin=false;
-let visitor=localStorage.getItem("coc_visitor_id");
-if(!visitor){visitor=crypto.randomUUID();localStorage.setItem("coc_visitor_id",visitor)}
-let favorites=JSON.parse(localStorage.getItem("coc_favorites")||"[]");
-let likeCounts={};
-
-for(let i=1;i<=19;i++){
- document.getElementById("thFilter").add(new Option("TH "+i,String(i)));
- document.getElementById("newTH").add(new Option("TH "+i,String(i)));
+function toggleSections(){
+ const menu=document.getElementById('sectionMenu');
+ const btn=document.getElementById('sectionsToggle');
+ menu.classList.toggle('open');
+ btn.setAttribute('aria-expanded',menu.classList.contains('open'));
 }
-
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function toast(s){
- const e=document.getElementById("toast");e.textContent=s;e.style.display="block";
- clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.style.display="none",2600);
+function showPage(name){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('page-'+name)?.classList.add('active');
+ document.querySelectorAll('.section-menu button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ const labels={home:'Genel Bakış',bases:'Köy Düzenleri',builder:'İnşaatçı Üssü',armies:'Ordu Düzenleri',popular:'Popüler Düzenler',favorites:'Favorilerim',compare:'Düzen Karşılaştır',profile:'Oyuncu Profili',review:'Köy İnceleme',thguide:'Belediye Rehberi',troops:'Birlik Rehberi',war:'Savaş Taktikleri',clan:'Klan Merkezi',calendar:'Gelişim Takvimi',leaderboard:'Liderlik Tablosu',announcements:'Duyurular',magic:'Büyülü Eşyalar',events:'Etkinlik Takvimi',calculator:'Kaynak Hesaplayıcı',complaints:'İstek & Şikâyet',admin:'Admin Paneli'};
+ document.getElementById('crumbTitle').textContent=labels[name]||'COC BASE';
+ if(innerWidth<700)document.getElementById('sectionMenu').classList.remove('open');
 }
-function showPage(page,btn){
- document.querySelectorAll('main section[id^="page-"]').forEach(x=>x.classList.add("hidden"));
- document.getElementById("page-"+page).classList.remove("hidden");
- document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
- if(btn)btn.classList.add("active");
- if(page==="favorites")renderFavorites();
- if(page==="armies")loadArmies("main");
- if(page==="builder")loadArmies("builder");
- if(page==="announcements")loadAnnouncements();
-}
-function openAdmin(){document.getElementById("adminModal").classList.add("show")}
-function closeAdmin(){document.getElementById("adminModal").classList.remove("show")}
-function closeModal(){document.getElementById("detailModal").classList.remove("show")}
-
-async function loadBases(){
- const {data,error}=await db.from("coc_bases").select("*").order("created_at",{ascending:false});
- if(error){toast("Düzenler yüklenemedi: "+error.message);return}
- bases=data||[];
- const ids=bases.map(x=>x.id);
- if(ids.length){
-  const {data:likes}=await db.from("coc_base_likes").select("base_id");
-  likeCounts={};
-  (likes||[]).forEach(x=>likeCounts[x.base_id]=(likeCounts[x.base_id]||0)+1);
- }
- renderBases();updateStats();
-}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getFavorites(){try{return JSON.parse(localStorage.getItem('coc_base_favorites')||'[]')}catch(e){return[]}}
+function toggleFavorite(id){let f=getFavorites();f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem('coc_base_favorites',JSON.stringify(f));renderBases();renderFavorites()}
 function baseCard(b){
- const fav=favorites.includes(b.id);
- return `<article class="card">
- ${b.image_url?`<img src="${esc(b.image_url)}" alt="${esc(b.title)}" loading="lazy" onerror="this.style.display='none'">`:""}
- <div class="card-body">
- <span class="pill">TH ${esc(b.town_hall)}</span><span class="pill">${esc(b.category)}</span>
- <h3>${esc(b.title)}</h3><p>${esc(b.description||"")}</p>
- <div class="muted">♥ ${likeCounts[b.id]||0} beğeni</div>
- <div class="card-actions">
- <button onclick="openDetail('${b.id}')">İncele</button>
- <button class="favorite" onclick="toggleFavorite('${b.id}')">${fav?"♥ Kaydedildi":"♡ Favori"}</button>
- </div></div></article>`;
+ const id=String(b.id||'');
+ const fav=getFavorites().includes(id);
+ const img=b.image_url?`<img src="${esc(b.image_url)}" alt="">`:'GÖRSEL EKLENMEMİŞ';
+ return `<article class="base-card"><div class="base-image">${img}<span class="th-pill">TH ${esc(b.town_hall??'—')}</span></div><div class="base-info"><h3>${esc(b.title||'İsimsiz düzen')}</h3><div class="base-meta"><span>${esc(b.category||'Genel')}</span><span>COC BASE</span></div><div class="base-actions"><button class="ghost" onclick="toggleFavorite('${esc(id)}')">${fav?'♥ Kaydedildi':'♡ Favori'}</button>${b.share_url?`<button onclick="window.open('${esc(b.share_url)}','_blank','noopener')">Oyunda Aç ↗</button>`:'<button disabled>Bağlantı yok</button>'}</div></div></article>`;
 }
 function renderBases(){
- const q=document.getElementById("search").value.toLowerCase();
- const th=document.getElementById("thFilter").value;
- const cat=document.getElementById("categoryFilter").value;
- const sort=document.getElementById("sortFilter").value;
- let list=bases.filter(b=>(!q||(b.title||"").toLowerCase().includes(q))&&(!th||String(b.town_hall)===th)&&(!cat||b.category===cat));
- if(sort==="old")list.reverse();
- if(sort==="popular")list.sort((a,b)=>(likeCounts[b.id]||0)-(likeCounts[a.id]||0));
- document.getElementById("baseGrid").innerHTML=list.length?list.map(baseCard).join(""):'<div class="empty">Bu filtrede henüz düzen bulunamadı.</div>';
+ const q=(document.getElementById('searchBase')?.value||'').toLowerCase();
+ const th=document.getElementById('filterTH')?.value||'';
+ const cat=document.getElementById('filterCat')?.value||'';
+ const list=bases.filter(b=>(!q||(b.title||'').toLowerCase().includes(q))&&(!th||String(b.town_hall)===th)&&(!cat||b.category===cat));
+ document.getElementById('allBases').innerHTML=list.length?list.map(baseCard).join(''):'<div class="empty">Bu filtrelere uygun düzen bulunamadı.</div>';
+ document.getElementById('homeBases').innerHTML=bases.slice(0,3).map(baseCard).join('')||'<div class="empty">Henüz düzen eklenmemiş.</div>';
+ document.getElementById('statBases').textContent=bases.length;
 }
-function toggleFavorite(id){
- favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
- localStorage.setItem("coc_favorites",JSON.stringify(favorites));
- renderBases();renderFavorites();updateStats();
+function renderFavorites(){const list=bases.filter(b=>getFavorites().includes(String(b.id)));document.getElementById('favoriteBases').innerHTML=list.length?list.map(baseCard).join(''):'<div class="empty">Henüz favori düzenin yok.</div>'}
+async function loadBases(){
+ try{
+  const {data,error}=await db.from('coc_bases').select('id,title,town_hall,category,image_url,share_url,description,created_at').order('created_at',{ascending:false});
+  if(error)throw error;bases=data||[];renderBases();renderFavorites();
+ }catch(e){console.error(e);document.getElementById('homeBases').innerHTML='<div class="empty">Düzenler yüklenemedi. Supabase bağlantısını kontrol et.</div>';document.getElementById('allBases').innerHTML='<div class="empty">Düzenler yüklenemedi.</div>'}
 }
-function renderFavorites(){
- const list=bases.filter(b=>favorites.includes(b.id));
- document.getElementById("favoriteGrid").innerHTML=list.length?list.map(baseCard).join(""):'<div class="empty">Henüz favori düzenin yok.</div>';
-}
-function updateStats(){
- document.getElementById("totalBases").textContent=bases.length;
- document.getElementById("totalFavorites").textContent=favorites.length;
- document.getElementById("totalLikes").textContent=Object.values(likeCounts).reduce((a,b)=>a+b,0);
-}
-async function openDetail(id){
- const b=bases.find(x=>x.id===id);if(!b)return;
- document.getElementById("detailTitle").textContent=b.title;
- document.getElementById("detailContent").innerHTML=`
- ${b.image_url?`<img src="${esc(b.image_url)}" style="width:100%;border-radius:12px">`:""}
- <p><span class="pill">TH ${esc(b.town_hall)}</span><span class="pill">${esc(b.category)}</span></p>
- <p>${esc(b.description||"")}</p>
- <button onclick="likeBase('${b.id}')">♥ Beğen</button>
- ${b.share_url?`<a href="${esc(b.share_url)}" target="_blank" rel="noopener"><button>Oyunda Aç ↗</button></a>`:""}
- <hr style="border-color:#342d35;margin:20px 0">
- <h3>Değerlendir</h3>
- <select id="reviewRating"><option value="5">★★★★★ 5 yıldız</option><option value="4">★★★★ 4 yıldız</option><option value="3">★★★ 3 yıldız</option><option value="2">★★ 2 yıldız</option><option value="1">★ 1 yıldız</option></select>
- <textarea id="reviewComment" maxlength="500" placeholder="Yorumunu yaz..."></textarea>
- <button onclick="sendReview('${b.id}')">Yorumu Gönder</button>
- <div id="reviewList" class="muted">Yorumlar yükleniyor...</div>`;
- document.getElementById("detailModal").classList.add("show");
- loadReviews(id);
-}
-async function likeBase(id){
- const {error}=await db.from("coc_base_likes").insert({base_id:id,visitor_id:visitor});
- if(error){toast(error.code==="23505"?"Bu düzeni zaten beğendin.":"Beğeni kaydedilemedi: "+error.message);return}
- toast("Beğenin kaydedildi.");await loadBases();
-}
-async function sendReview(id){
- const rating=Number(document.getElementById("reviewRating").value);
- const comment=document.getElementById("reviewComment").value.trim();
- if(!comment)return toast("Yorum yazmalısın.");
- const {error}=await db.from("coc_base_reviews").insert({base_id:id,visitor_id:visitor,rating,comment});
- if(error){toast(error.code==="23505"?"Bu düzeni daha önce değerlendirdin.":"Yorum gönderilemedi: "+error.message);return}
- document.getElementById("reviewComment").value="";
- toast("Yorumun gönderildi.");loadReviews(id);
-}
-async function loadReviews(id){
- const box=document.getElementById("reviewList");
- const {data,error}=await db.from("coc_base_reviews").select("*").eq("base_id",id).order("created_at",{ascending:false});
- if(error){box.textContent="Yorumlar yüklenemedi.";return}
- box.innerHTML=data?.length?data.map(r=>`<div class="review"><div class="stars">${"★".repeat(r.rating||0)}${"☆".repeat(5-(r.rating||0))}</div><p>${esc(r.comment)}</p><small class="muted">${new Date(r.created_at).toLocaleDateString("tr-TR")}</small>${isAdmin?` <button class="secondary" onclick="deleteReview('${r.id}','${id}')">Sil</button>`:""}</div>`).join(""):"Henüz yorum yok.";
-}
-async function deleteReview(id,baseId){
- if(!isAdmin||!confirm("Yorum silinsin mi?"))return;
- const {error}=await db.from("coc_base_reviews").delete().eq("id",id);
- if(error)return toast(error.message);
- loadReviews(baseId);toast("Yorum silindi.");
-}
-async function adminLogin(){
- const email=document.getElementById("adminEmail").value.trim();
- const password=document.getElementById("adminPassword").value;
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error)return toast("Giriş başarısız: "+error.message);
- const {data:admin,error:adminError}=await db.from("coc_admins").select("user_id").eq("user_id",data.user.id).maybeSingle();
- if(adminError||!admin){await db.auth.signOut();return toast("Bu hesap admin yetkisine sahip değil.")}
- isAdmin=true;closeAdmin();showPage("admin");toast("Admin girişi başarılı.");
-}
-async function addBase(){
- if(!isAdmin)return toast("Admin girişi gerekli.");
- const row={
- title:document.getElementById("newTitle").value.trim(),
- town_hall:Number(document.getElementById("newTH").value),
- category:document.getElementById("newCategory").value,
- image_url:document.getElementById("newImage").value.trim(),
- share_url:document.getElementById("newShare").value.trim(),
- description:document.getElementById("newDescription").value.trim()
- };
- if(!row.title||!row.image_url)return toast("Düzen adı ve görsel URL gerekli.");
- const {error}=await db.from("coc_bases").insert(row);
- if(error)return toast("Kaydedilemedi: "+error.message);
- toast("Düzen yayınlandı.");
- ["newTitle","newImage","newShare","newDescription"].forEach(id=>document.getElementById(id).value="");
- await loadBases();showPage("bases");
-}
-async function loadArmies(type){
- const grid=document.getElementById(type==="builder"?"builderGrid":"armyGrid");
- grid.innerHTML='<div class="empty">Ordular yükleniyor...</div>';
- const {data,error}=await db.from("coc_armies").select("*").eq("base_type",type).order("created_at",{ascending:false});
- if(error){grid.innerHTML='<div class="empty">Ordu listesi yüklenemedi.</div>';return}
- if(!data?.length){grid.innerHTML='<div class="empty">Henüz ordu paylaşılmamış.</div>';return}
- const troopData=await Promise.all(data.map(a=>db.from("coc_army_troops").select("*").eq("army_id",a.id).order("sort_order")));
- grid.innerHTML=data.map((a,i)=>`<article class="card">${a.image_url?`<img src="${esc(a.image_url)}" alt="">`:""}<div class="card-body"><h3>${esc(a.title)}</h3><p>${esc(a.description||"")}</p>${(troopData[i].data||[]).map(t=>`<p>${esc(t.troop_name)} × ${esc(t.quantity)}</p>`).join("")}</div></article>`).join("");
-}
-async function loadAnnouncements(){
- const box=document.getElementById("announcementList");
- const {data,error}=await db.from("coc_announcements").select("*").eq("published",true).order("created_at",{ascending:false});
- if(error){box.innerHTML='<div class="empty">Duyurular yüklenemedi.</div>';return}
- box.innerHTML=data?.length?data.map(a=>`<div class="panel"><h3>${esc(a.title)}</h3><p>${esc(a.content)}</p><small class="muted">${new Date(a.created_at).toLocaleDateString("tr-TR")}</small></div>`).join(""):'<div class="empty">Henüz duyuru yok.</div>';
-}
-async function addAnnouncement(){
- if(!isAdmin)return toast("Admin girişi gerekli.");
- const title=document.getElementById("announcementTitle").value.trim();
- const content=document.getElementById("announcementContent").value.trim();
- if(!title||!content)return toast("Başlık ve içerik gerekli.");
- const {error}=await db.from("coc_announcements").insert({title,content,published:true});
- if(error)return toast(error.message);
- toast("Duyuru yayınlandı.");loadAnnouncements();
-}
-db.auth.onAuthStateChange((event)=>{
- if(event==="SIGNED_OUT")isAdmin=false;
-});
-loadBases();
+function calcResource(){const a=Number(document.getElementById('resOne').value||0),b=Number(document.getElementById('resTwo').value||0);document.getElementById('calcResult').textContent=b<=a?'Mevcut kaynağın yeterli.':'Eksik kaynak: '+(b-a).toLocaleString('tr-TR')}
+for(let i=1;i<=19;i++){const o=document.createElement('option');o.value=i;o.textContent='TH '+i;document.getElementById('filterTH').appendChild(o)}
+document.getElementById('thTiles').innerHTML=Array.from({length:19},(_,i)=>`<div class="feature-card"><h3>🏰 Belediye ${i+1}</h3><p>TH ${i+1} gelişim rehberi.</p></div>`).join('');
+loadBases();renderFavorites();
 </script>
 </body>
 </html>
