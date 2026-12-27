@@ -10,214 +10,116 @@
 
 <style>
 :root{
-  --bg:#09090d;
-  --panel:#12131b;
-  --panel2:#191b26;
-  --red:#ff3048;
-  --red2:#bd102d;
-  --blue:#3989ff;
-  --text:#f7f7fb;
-  --muted:#9295a5;
-  --line:#292b38;
+  --bg:#09090d;--panel:#12131b;--panel2:#191b26;
+  --red:#ff3048;--red2:#bd102d;--blue:#3989ff;
+  --text:#f7f7fb;--muted:#9295a5;--line:#292b38;
   --gold:#ffc857;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  padding-bottom:90px;
-  background:var(--bg);
+  margin:0;padding-bottom:90px;background:var(--bg);
   color:var(--text);
   font-family:Inter,system-ui,-apple-system,sans-serif;
 }
 button,input,select,textarea{font:inherit}
 button{
-  cursor:pointer;
-  border:0;
-  border-radius:11px;
-  padding:11px 16px;
+  cursor:pointer;border:0;border-radius:11px;padding:11px 16px;
   background:linear-gradient(135deg,var(--red),var(--red2));
-  color:white;
-  font-weight:800;
+  color:white;font-weight:800;
 }
-button.secondary{
-  background:#20222d;
-  border:1px solid #373949;
-}
+button:disabled{opacity:.55;cursor:wait}
+button.secondary{background:#20222d;border:1px solid #373949}
 input,select,textarea{
-  width:100%;
-  padding:12px;
-  border-radius:11px;
-  border:1px solid var(--line);
-  background:#0d0e14;
-  color:white;
-  margin:6px 0 13px;
+  width:100%;padding:12px;border-radius:11px;
+  border:1px solid var(--line);background:#0d0e14;
+  color:white;margin:6px 0 13px;
 }
 textarea{min-height:90px}
 header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#0c0d13ed;
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid #ffffff12;
+  position:sticky;top:0;z-index:20;background:#0c0d13ed;
+  backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12;
 }
 .header-inner{
-  max-width:1250px;
-  margin:auto;
-  padding:14px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+  max-width:1250px;margin:auto;padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;
 }
 .logo{font-size:24px;font-weight:1000;letter-spacing:1px}
 .logo span{color:var(--red)}
 .container{max-width:1250px;margin:auto;padding:18px}
 .hero{
-  padding:35px 25px;
-  border:1px solid #ff30484d;
-  border-radius:22px;
-  background:
-    radial-gradient(ellipse at 85% 50%,#681528 0%,transparent 45%),
-    linear-gradient(110deg,#151019,#21101a 65%,#350d1b);
+  padding:35px 25px;border:1px solid #ff30484d;border-radius:22px;
+  background:radial-gradient(ellipse at 85% 50%,#681528 0%,transparent 45%),
+  linear-gradient(110deg,#151019,#21101a 65%,#350d1b);
 }
 .hero h1{font-size:clamp(29px,5vw,48px);margin:0 0 12px}
 .hero p{color:#c2c3ce;line-height:1.7}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
 .stat{
   background:linear-gradient(145deg,#191b27,#101118);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:14px;
+  border:1px solid var(--line);border-radius:15px;padding:14px;
 }
 .stat small{color:var(--muted)}
 .stat strong{display:block;font-size:25px;color:var(--red);margin-top:5px}
 .section-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin:24px 0 15px;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin:24px 0 15px;
 }
 .section-title h2{margin:0;font-size:23px}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:9px;margin:15px 0}
 .filters input,.filters select{margin:0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.card{
-  overflow:hidden;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-}
-.card img{
-  width:100%;
-  aspect-ratio:16/10;
-  object-fit:cover;
-  background:#1b1c25;
-}
+.card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#1b1c25}
 .card-body{padding:14px}
 .card h3{margin:0 0 8px}
 .muted{color:var(--muted);font-size:13px}
 .pill{
-  display:inline-block;
-  background:#29202a;
-  color:#ff8290;
-  padding:4px 9px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:800;
-  margin:3px;
+  display:inline-block;background:#29202a;color:#ff8290;
+  padding:4px 9px;border-radius:20px;font-size:12px;
+  font-weight:800;margin:3px;
 }
 .card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .card-actions button{flex:1}
 .empty{
-  padding:30px 15px;
-  text-align:center;
-  color:var(--muted);
-  background:var(--panel);
-  border:1px dashed var(--line);
-  border-radius:15px;
+  padding:30px 15px;text-align:center;color:var(--muted);
+  background:var(--panel);border:1px dashed var(--line);border-radius:15px;
 }
-.panel{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:17px;
-  margin:13px 0;
-}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin:13px 0}
 .hidden{display:none!important}
 
 /* ALT MENÜ */
 .bottom-nav{
-  position:fixed;
-  z-index:40;
-  bottom:0;
-  left:0;
-  right:0;
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  background:#101119f5;
-  border-top:1px solid #343644;
+  position:fixed;z-index:40;bottom:0;left:0;right:0;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:#101119f5;border-top:1px solid #343644;
   padding:8px 5px calc(8px + env(safe-area-inset-bottom));
   backdrop-filter:blur(15px);
 }
 .bottom-nav button{
-  background:transparent;
-  color:#9295a5;
-  border:0;
-  border-radius:10px;
-  padding:7px 2px;
-  font-size:11px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
+  background:transparent;color:#9295a5;border:0;border-radius:10px;
+  padding:7px 2px;font-size:11px;display:flex;
+  flex-direction:column;align-items:center;gap:4px;
 }
 .bottom-nav button .nav-icon{font-size:21px}
-.bottom-nav button.active{
-  color:#62a5ff;
-  background:#182b49;
-}
+.bottom-nav button.active{color:#62a5ff;background:#182b49}
 
-/* ORDU TASARIMI */
-.game-tabs{
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  margin:15px 0;
-}
-.game-tabs button{
-  white-space:nowrap;
-  background:#25202a;
-  border:1px solid #514052;
-}
+/* ORDU */
+.game-tabs{display:flex;gap:8px;overflow-x:auto;margin:15px 0}
+.game-tabs button{white-space:nowrap;background:#25202a;border:1px solid #514052}
 .game-tabs button.active{background:#3989ff}
 .army-card{
   background:linear-gradient(145deg,#49301d,#24180f);
-  border:2px solid #80532d;
-  border-radius:14px;
-  overflow:hidden;
-  margin:15px 0;
+  border:2px solid #80532d;border-radius:14px;overflow:hidden;margin:15px 0;
 }
 .army-heading{
   background:linear-gradient(90deg,#367e29,#65ad35);
-  color:white;
-  font-weight:900;
-  padding:12px;
+  color:white;font-weight:900;padding:12px;
 }
 .army-content{padding:14px}
-.troop-grid{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:8px;
-  margin:12px 0;
-}
+.troop-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
 .troop{
-  background:#241b16;
-  border:1px solid #795331;
-  border-radius:9px;
-  padding:9px 3px;
-  text-align:center;
-  font-size:12px;
+  background:#241b16;border:1px solid #795331;
+  border-radius:9px;padding:9px 3px;text-align:center;font-size:12px;
 }
 .troop .troop-icon{font-size:24px;display:block;margin-bottom:5px}
 .army-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -226,90 +128,45 @@ header{
 /* HABER VE ETKİNLİK */
 .news-card,.event-card{
   background:linear-gradient(145deg,#33251b,#17131a);
-  border:2px solid #76502e;
-  border-radius:15px;
-  overflow:hidden;
-  margin:14px 0;
+  border:2px solid #76502e;border-radius:15px;overflow:hidden;margin:14px 0;
 }
-.news-card img,.event-card img{
-  width:100%;
-  max-height:220px;
-  object-fit:cover;
-}
+.news-card img,.event-card img{width:100%;max-height:220px;object-fit:cover}
 .news-content,.event-content{padding:15px}
-.event-card{
-  display:grid;
-  grid-template-columns:115px 1fr;
-}
+.event-card{display:grid;grid-template-columns:115px 1fr}
 .event-card img{height:100%;min-height:145px}
 .event-content h3,.news-content h3{margin:0 0 8px}
-.green-button{
-  background:linear-gradient(#73bd3b,#347d23);
-  border:1px solid #9bdc62;
-}
-.progress{
-  height:9px;
-  background:#171717;
-  border-radius:20px;
-  overflow:hidden;
-  margin:12px 0;
-}
+.green-button{background:linear-gradient(#73bd3b,#347d23);border:1px solid #9bdc62}
+.progress{height:9px;background:#171717;border-radius:20px;overflow:hidden;margin:12px 0}
 .progress span{display:block;height:100%;background:#77c943;width:50%}
 
+/* MODALLAR */
 .modal{
-  position:fixed;
-  inset:0;
-  z-index:60;
-  background:#000c;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
+  position:fixed;inset:0;z-index:60;background:#000c;
+  display:none;align-items:center;justify-content:center;padding:15px;
 }
 .modal.show{display:flex}
 .modal-box{
-  width:min(620px,100%);
-  max-height:90vh;
-  overflow:auto;
-  background:#14151e;
-  border:1px solid #383b4b;
-  border-radius:18px;
-  padding:18px;
+  width:min(620px,100%);max-height:90vh;overflow:auto;
+  background:#14151e;border:1px solid #383b4b;border-radius:18px;padding:18px;
 }
 .modal-head{display:flex;justify-content:space-between;align-items:center}
 .close{background:#282a35}
 .review{padding:12px 0;border-bottom:1px solid var(--line)}
 .stars{color:var(--gold);letter-spacing:2px}
 #toast{
-  position:fixed;
-  bottom:100px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#20232d;
-  border:1px solid #45495a;
-  border-radius:12px;
-  padding:12px 18px;
-  z-index:100;
-  display:none;
-  max-width:90%;
+  position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
+  background:#20232d;border:1px solid #45495a;border-radius:12px;
+  padding:12px 18px;z-index:100;display:none;max-width:90%;
 }
 footer{
-  border-top:1px solid var(--line);
-  margin-top:40px;
-  padding:20px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
+  border-top:1px solid var(--line);margin-top:40px;padding:20px;
+  text-align:center;color:var(--muted);font-size:13px;
 }
-@media(max-width:850px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
   .container{padding:12px}
-  .stats{gap:7px}
-  .stat{padding:10px}
-  .stat strong{font-size:20px}
-  .stat small{font-size:10px}
+  .stats{gap:7px}.stat{padding:10px}
+  .stat strong{font-size:20px}.stat small{font-size:10px}
   .grid{grid-template-columns:1fr}
   .filters{grid-template-columns:1fr 1fr}
   .filters input{grid-column:1/-1}
@@ -330,7 +187,6 @@ footer{
 
 <main class="container">
 
-<!-- KÖY DÜZENLERİ -->
 <section id="basesSection">
   <section class="hero">
     <h1>Köyünü güçlendir.<br><span style="color:#ff4058">En iyi düzeni keşfet.</span></h1>
@@ -367,7 +223,6 @@ footer{
   </section>
 </section>
 
-<!-- ORDULAR -->
 <section id="armiesSection" class="hidden">
   <div class="section-title"><h2>⚔ Ordular</h2></div>
   <div class="game-tabs">
@@ -375,12 +230,9 @@ footer{
     <button onclick="armyTab('saved',this)">Kaydedilen Setler</button>
     <button onclick="armyTab('recipes',this)">Ordu Tarifleri</button>
   </div>
-  <div id="armyContent">
-    <div class="empty">Ordular yükleniyor...</div>
-  </div>
+  <div id="armyContent"><div class="empty">Ordular yükleniyor...</div></div>
 </section>
 
-<!-- İPUÇLARI / HABERLER / ETKİNLİKLER -->
 <section id="tipsSection" class="hidden">
   <div class="section-title"><h2>⭐ İpuçları ve Haberler</h2></div>
   <div class="game-tabs">
@@ -391,13 +243,12 @@ footer{
   <div id="tipsContent"></div>
 </section>
 
-<!-- ARAÇLAR -->
 <section id="toolsSection" class="hidden">
   <div class="section-title"><h2>🛠 Araçlar</h2></div>
   <div class="panel">
     <h3>Belediye Binası Seçici</h3>
     <p class="muted">Belediye binası seviyeni seçerek uygun düzenleri filtreleyebilirsin.</p>
-    <select id="toolTH" onchange="toolFilter()">
+    <select id="toolTH">
       <option value="">Belediye binası seç</option>
       <script>for(let i=1;i<=19;i++)document.write(`<option value="${i}">TH ${i}</option>`)</script>
     </select>
@@ -410,7 +261,6 @@ footer{
   </div>
 </section>
 
-<!-- KURALLAR -->
 <section id="termsSection" class="hidden">
   <div class="section-title"><h2>📖 Kullanım Şartları</h2></div>
   <div class="panel">
@@ -422,22 +272,18 @@ footer{
   </div>
 </section>
 
-<!-- FAVORİLER -->
 <section id="favoritesSection" class="hidden">
   <div class="section-title"><h2>♥ Favorilerim</h2></div>
   <div id="favoriteGrid" class="grid"></div>
 </section>
 
-<!-- DUYURULAR -->
 <section id="announcementsSection" class="hidden">
   <div class="section-title"><h2>📢 Duyurular</h2></div>
   <div id="announcementList"></div>
 </section>
 
-<!-- ADMIN PANELİ -->
 <section id="adminSection" class="hidden">
   <div class="section-title"><h2>🛡 Admin Kontrol Merkezi</h2></div>
-
   <div class="panel">
     <h3>Yeni Düzen Ekle</h3>
     <label>Düzen adı</label><input id="newTitle" placeholder="Örn: TH17 Savaş Düzeni">
@@ -473,23 +319,12 @@ footer{
 
 </main>
 
-<!-- ALT SABİT MENÜ -->
 <nav class="bottom-nav">
-  <button class="active" onclick="showSection('bases',this)">
-    <span class="nav-icon">🏰</span>Copy Bases
-  </button>
-  <button onclick="showSection('armies',this)">
-    <span class="nav-icon">⚔️</span>Armies
-  </button>
-  <button onclick="showSection('tips',this)">
-    <span class="nav-icon">⭐</span>Tips
-  </button>
-  <button onclick="showSection('tools',this)">
-    <span class="nav-icon">🛠️</span>Tools
-  </button>
-  <button onclick="showSection('terms',this)">
-    <span class="nav-icon">📖</span>Terms
-  </button>
+  <button class="active" onclick="showSection('bases',this)"><span class="nav-icon">🏰</span>Copy Bases</button>
+  <button onclick="showSection('armies',this)"><span class="nav-icon">⚔️</span>Armies</button>
+  <button onclick="showSection('tips',this)"><span class="nav-icon">⭐</span>Tips</button>
+  <button onclick="showSection('tools',this)"><span class="nav-icon">🛠️</span>Tools</button>
+  <button onclick="showSection('terms',this)"><span class="nav-icon">📖</span>Terms</button>
 </nav>
 
 <div id="detailModal" class="modal" onclick="if(event.target===this)closeModal()">
@@ -509,15 +344,17 @@ footer{
       <button class="close" onclick="closeAdmin()">✕</button>
     </div>
     <div id="loginArea">
-      <label>E-posta</label><input id="adminEmail" type="email" autocomplete="username">
-      <label>Şifre</label><input id="adminPassword" type="password" autocomplete="current-password">
-      <button onclick="adminLogin()">Giriş Yap</button>
+      <label>E-posta</label>
+      <input id="adminEmail" type="email" autocomplete="username">
+      <label>Şifre</label>
+      <input id="adminPassword" type="password" autocomplete="current-password">
+      <button id="adminLoginButton" onclick="adminLogin()">Giriş Yap</button>
     </div>
     <div id="adminStatus" class="muted"></div>
   </div>
 </div>
 
-<div id="maintenanceScreen" class="hidden" style="position:fixed;inset:0;z-index:200;background:#09090d;display:none;align-items:center;justify-content:center;text-align:center;padding:25px">
+<div id="maintenanceScreen" class="hidden" style="position:fixed;inset:0;z-index:200;background:#09090d;align-items:center;justify-content:center;text-align:center;padding:25px">
   <div>
     <h1 style="color:#ff3048">ŞU AN BAKIM VAR</h1>
     <p id="maintenanceText">Sitemiz kısa süre sonra tekrar açılacak.</p>
@@ -528,25 +365,37 @@ footer{
 <footer>COC BASE · PREMIUM BASE COLLECTION</footer>
 
 <script>
+"use strict";
+
 const SUPABASE_URL="https://mvqtkqlwxawnjzzagchd.supabase.co";
 const SUPABASE_KEY="sb_publishable_pRvPTfsGWt8bR-2z223QSw_oFP-ENfm";
+const ADMIN_UID="2acd71f4-5227-407f-bb2b-9b34246d84c9";
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let bases=[];
 let isAdmin=false;
+
 let currentVisitor=localStorage.getItem("coc_visitor_id");
 if(!currentVisitor){
   currentVisitor=crypto.randomUUID();
   localStorage.setItem("coc_visitor_id",currentVisitor);
 }
-let favorites=JSON.parse(localStorage.getItem("coc_favorites")||"[]");
+
+let favorites=[];
+try{
+  favorites=JSON.parse(localStorage.getItem("coc_favorites")||"[]");
+  if(!Array.isArray(favorites))favorites=[];
+}catch(e){
+  favorites=[];
+}
 
 function toast(message){
   const el=document.getElementById("toast");
   el.textContent=message;
   el.style.display="block";
   clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>el.style.display="none",2600);
+  window.toastTimer=setTimeout(()=>el.style.display="none",3000);
 }
 
 function showSection(name,button){
@@ -554,6 +403,7 @@ function showSection(name,button){
     "basesSection","armiesSection","tipsSection","toolsSection",
     "termsSection","favoritesSection","announcementsSection","adminSection"
   ];
+
   sections.forEach(id=>document.getElementById(id).classList.add("hidden"));
 
   const map={
@@ -567,32 +417,58 @@ function showSection(name,button){
     admin:"adminSection"
   };
 
-  document.getElementById(map[name]).classList.remove("hidden");
+  const target=document.getElementById(map[name]);
+  if(!target)return;
+
+  target.classList.remove("hidden");
 
   document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
-  if(button && button.closest(".bottom-nav"))button.classList.add("active");
+  if(button&&button.closest(".bottom-nav"))button.classList.add("active");
 
   if(name==="favorites")renderFavorites();
-  if(name==="armies")loadArmies("my");
+  if(name==="armies")loadArmies("main");
   if(name==="tips")tipsTab("guides");
   if(name==="announcements")loadAnnouncements();
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function openAdmin(){document.getElementById("adminModal").classList.add("show")}
-function closeAdmin(){document.getElementById("adminModal").classList.remove("show")}
-function closeModal(){document.getElementById("detailModal").classList.remove("show")}
+function openAdmin(){
+  document.getElementById("adminModal").classList.add("show");
+  document.getElementById("adminStatus").textContent="";
+}
+
+function closeAdmin(){
+  document.getElementById("adminModal").classList.remove("show");
+}
+
+function closeModal(){
+  document.getElementById("detailModal").classList.remove("show");
+}
 
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"']/g,c=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
 }
-function escapeAttr(value){return escapeHTML(value).replace(/`/g,"&#96;")}
+
+function escapeAttr(value){
+  return escapeHTML(value).replace(/`/g,"&#96;");
+}
+
+/* KÖY DÜZENLERİ */
 
 async function loadBases(){
-  const {data,error}=await db.from("coc_bases").select("*").order("created_at",{ascending:false});
-  if(error){toast("Düzenler yüklenemedi: "+error.message);return}
+  const {data,error}=await db.from("coc_bases")
+    .select("*").order("created_at",{ascending:false});
+
+  if(error){
+    toast("Düzenler yüklenemedi: "+error.message);
+    document.getElementById("baseGrid").innerHTML=
+      '<div class="empty">Düzenler yüklenemedi. Daha sonra tekrar dene.</div>';
+    return;
+  }
+
   bases=data||[];
   renderBases();
   updateStats();
@@ -600,10 +476,11 @@ async function loadBases(){
 }
 
 async function getLikes(baseId){
-  const {count}=await db.from("coc_base_likes")
+  const {count,error}=await db.from("coc_base_likes")
     .select("*",{count:"exact",head:true})
     .eq("base_id",baseId);
-  return count||0;
+
+  return error?0:(count||0);
 }
 
 async function renderBases(){
@@ -613,8 +490,8 @@ async function renderBases(){
   const sort=document.getElementById("sortFilter").value;
 
   let list=bases.filter(b=>
-    (!search||(b.title||"").toLowerCase().includes(search)) &&
-    (!th||String(b.town_hall)===th) &&
+    (!search||(b.title||"").toLowerCase().includes(search))&&
+    (!th||String(b.town_hall)===th)&&
     (!cat||b.category===cat)
   );
 
@@ -627,6 +504,7 @@ async function renderBases(){
   }
 
   const grid=document.getElementById("baseGrid");
+
   if(!list.length){
     grid.innerHTML='<div class="empty">Henüz bu filtrede düzen yok.</div>';
     return;
@@ -666,6 +544,7 @@ function toggleFavorite(id){
   favorites=favorites.includes(id)
     ?favorites.filter(x=>x!==id)
     :[...favorites,id];
+
   localStorage.setItem("coc_favorites",JSON.stringify(favorites));
   updateStats();
   renderBases();
@@ -682,15 +561,20 @@ function renderFavorites(){
 async function updateStats(){
   document.getElementById("totalBases").textContent=bases.length;
   document.getElementById("totalFavorites").textContent=favorites.length;
+
   const counts=await Promise.all(bases.map(b=>getLikes(b.id)));
-  document.getElementById("totalLikes").textContent=counts.reduce((a,b)=>a+b,0);
+  document.getElementById("totalLikes").textContent=
+    counts.reduce((a,b)=>a+b,0);
 }
 
+/* DÜZEN DETAYI VE YORUMLAR */
+
 async function openDetail(id){
-  const b=bases.find(x=>x.id===id);
+  const b=bases.find(x=>String(x.id)===String(id));
   if(!b)return;
 
   document.getElementById("detailTitle").textContent=b.title||"Düzen";
+
   document.getElementById("detailContent").innerHTML=`
     ${b.image_url?`<img src="${escapeAttr(b.image_url)}" style="width:100%;border-radius:12px">`:""}
     <p><span class="pill">TH ${escapeHTML(b.town_hall)}</span>
@@ -711,6 +595,7 @@ async function openDetail(id){
     <button onclick="sendReview('${escapeAttr(b.id)}')">Gönder</button>
     <div id="reviewList">Yorumlar yükleniyor...</div>
   `;
+
   document.getElementById("detailModal").classList.add("show");
   loadReviews(id);
 }
@@ -718,10 +603,12 @@ async function openDetail(id){
 async function likeBase(id){
   const {error}=await db.from("coc_base_likes")
     .insert({base_id:id,visitor_id:currentVisitor});
+
   if(error){
-    toast(error.code==="23505"?"Bu düzeni zaten beğendin.":"Beğeni kaydedilemedi.");
+    toast(error.code==="23505"?"Bu düzeni zaten beğendin.":"Beğeni kaydedilemedi: "+error.message);
     return;
   }
+
   toast("Beğenin kaydedildi!");
   renderBases();
   updateStats();
@@ -730,6 +617,7 @@ async function likeBase(id){
 async function sendReview(id){
   const rating=Number(document.getElementById("reviewRating").value);
   const comment=document.getElementById("reviewComment").value.trim();
+
   if(!comment)return toast("Lütfen yorum yaz.");
 
   const {error}=await db.from("coc_base_reviews").insert({
@@ -737,9 +625,10 @@ async function sendReview(id){
   });
 
   if(error){
-    toast(error.code==="23505"?"Bu düzeni daha önce değerlendirdin.":"Yorum gönderilemedi.");
+    toast(error.code==="23505"?"Bu düzeni daha önce değerlendirdin.":"Yorum gönderilemedi: "+error.message);
     return;
   }
+
   toast("Yorumun gönderildi.");
   document.getElementById("reviewComment").value="";
   loadReviews(id);
@@ -747,8 +636,10 @@ async function sendReview(id){
 
 async function loadReviews(id){
   const box=document.getElementById("reviewList");
+
   const {data,error}=await db.from("coc_base_reviews")
-    .select("*").eq("base_id",id).order("created_at",{ascending:false});
+    .select("*").eq("base_id",id)
+    .order("created_at",{ascending:false});
 
   if(error){
     box.innerHTML='<p class="muted">Yorumlar yüklenemedi.</p>';
@@ -767,39 +658,72 @@ async function loadReviews(id){
 
 async function deleteReview(id,baseId){
   if(!isAdmin||!confirm("Yorum silinsin mi?"))return;
+
   const {error}=await db.from("coc_base_reviews").delete().eq("id",id);
-  if(error){toast(error.message);return}
+  if(error){toast(error.message);return;}
+
   loadReviews(baseId);
   toast("Yorum silindi.");
 }
 
-/* ADMIN GİRİŞİ: MEVCUT UID TABLOSU KONTROLÜ KORUNDU */
+/* DÜZELTİLMİŞ ADMIN GİRİŞİ */
+
 async function adminLogin(){
-  const email=document.getElementById("egek39077@gmail.com").value.trim();
-  const password=document.getElementById("ahmet54321.AA").value;
+  const email=document.getElementById("adminEmail").value.trim();
+  const password=document.getElementById("adminPassword").value;
+  const button=document.getElementById("adminLoginButton");
+  const status=document.getElementById("adminStatus");
 
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error){
-    toast("Giriş başarısız: "+error.message);
+  if(!email||!password){
+    toast("E-posta ve şifreni gir.");
     return;
   }
 
-  const {data:admin,error:adminError}=await db.from("coc_admins")
-    .select("user_id")
-    .eq("user_id",data.user.id)
-    .maybeSingle();
+  button.disabled=true;
+  button.textContent="Giriş yapılıyor...";
+  status.textContent="Hesap kontrol ediliyor...";
 
-  if(adminError||!admin){
-    await db.auth.signOut();
-    toast("Bu hesap admin yetkisine sahip değil.");
-    return;
+  try{
+    const {data,error}=await db.auth.signInWithPassword({
+      email:email,
+      password:password
+    });
+
+    if(error)throw error;
+
+    if(!data.user||data.user.id!==ADMIN_UID){
+      await db.auth.signOut();
+      throw new Error("Bu hesap kayıtlı admin hesabı değil.");
+    }
+
+    const {data:admin,error:adminError}=await db.from("coc_admins")
+      .select("user_id")
+      .eq("user_id",data.user.id)
+      .maybeSingle();
+
+    if(adminError)throw adminError;
+
+    if(!admin){
+      await db.auth.signOut();
+      throw new Error("Admin kaydı bulunamadı.");
+    }
+
+    isAdmin=true;
+    document.getElementById("adminPassword").value="";
+    closeAdmin();
+    showSection("admin");
+    toast("Admin girişi başarılı!");
+
+  }catch(error){
+    status.textContent=error.message||"Giriş başarısız.";
+    toast("Giriş başarısız: "+(error.message||"Bilinmeyen hata"));
+  }finally{
+    button.disabled=false;
+    button.textContent="Giriş Yap";
   }
-
-  isAdmin=true;
-  closeAdmin();
-  showSection("admin");
-  toast("Admin girişi başarılı.");
 }
+
+/* YENİ DÜZEN EKLEME */
 
 async function addBase(){
   if(!isAdmin)return toast("Admin girişi gerekli.");
@@ -813,12 +737,18 @@ async function addBase(){
     description:document.getElementById("newDescription").value.trim()
   };
 
-  if(!row.title||!row.image_url)return toast("Düzen adı ve görsel URL gerekli.");
+  if(!row.title||!row.image_url){
+    return toast("Düzen adı ve görsel URL gerekli.");
+  }
 
   const {error}=await db.from("coc_bases").insert(row);
-  if(error){toast("Kaydedilemedi: "+error.message);return}
+  if(error){
+    toast("Kaydedilemedi: "+error.message);
+    return;
+  }
 
   toast("Düzen yayınlandı.");
+
   ["newTitle","newImage","newShare","newDescription"]
     .forEach(id=>document.getElementById(id).value="");
 
@@ -827,9 +757,11 @@ async function addBase(){
 }
 
 /* ORDU BÖLÜMÜ */
+
 function armyTab(tab,button){
   document.querySelectorAll("#armiesSection .game-tabs button")
     .forEach(b=>b.classList.remove("active"));
+
   if(button)button.classList.add("active");
 
   if(tab==="my")loadArmies("main");
@@ -841,9 +773,7 @@ async function loadArmies(type){
   const box=document.getElementById("armyContent");
   box.innerHTML='<div class="empty">Ordular yükleniyor...</div>';
 
-  if(type==="saved"||type==="recipes"){
-    type="main";
-  }
+  if(type==="saved"||type==="recipes")type="main";
 
   const {data,error}=await db.from("coc_armies")
     .select("*").eq("base_type",type)
@@ -888,10 +818,12 @@ async function loadArmies(type){
   `).join("");
 }
 
-/* İPUÇLARI, HABERLER VE ETKİNLİKLER */
+/* REHBER, HABER VE ETKİNLİK */
+
 function tipsTab(tab,button){
   document.querySelectorAll("#tipsSection .game-tabs button")
     .forEach(b=>b.classList.remove("active"));
+
   if(button)button.classList.add("active");
 
   const box=document.getElementById("tipsContent");
@@ -927,6 +859,7 @@ function tipsTab(tab,button){
 
 async function loadNews(){
   const box=document.getElementById("newsList");
+
   const {data,error}=await db.from("coc_announcements")
     .select("*").eq("published",true)
     .order("created_at",{ascending:false});
@@ -950,6 +883,7 @@ async function loadNews(){
 
 async function loadEvents(){
   const box=document.getElementById("eventList");
+
   const {data,error}=await db.from("coc_announcements")
     .select("*").eq("published",true)
     .order("created_at",{ascending:false});
@@ -974,8 +908,10 @@ async function loadEvents(){
 }
 
 /* DUYURULAR */
+
 async function loadAnnouncements(){
   const box=document.getElementById("announcementList");
+
   const {data,error}=await db.from("coc_announcements")
     .select("*").eq("published",true)
     .order("created_at",{ascending:false});
@@ -995,7 +931,7 @@ async function loadAnnouncements(){
 }
 
 async function addAnnouncement(){
-  if(!isAdmin)return;
+  if(!isAdmin)return toast("Admin girişi gerekli.");
 
   const title=document.getElementById("announcementTitle").value.trim();
   const content=document.getElementById("announcementContent").value.trim();
@@ -1008,12 +944,15 @@ async function addAnnouncement(){
   if(error)return toast(error.message);
 
   toast("Duyuru yayınlandı.");
+  document.getElementById("announcementTitle").value="";
+  document.getElementById("announcementContent").value="";
   loadAnnouncements();
 }
 
 /* BAKIM MODU */
+
 async function toggleMaintenance(enabled){
-  if(!isAdmin)return;
+  if(!isAdmin)return toast("Admin girişi gerekli.");
 
   const message=document.getElementById("maintenanceMessage").value.trim()
     ||"Sitemiz kısa süre sonra tekrar açılacak.";
@@ -1024,6 +963,7 @@ async function toggleMaintenance(enabled){
   if(error)return toast("Ayarlar okunamadı: "+error.message);
 
   let result;
+
   if(data){
     result=await db.from("coc_site_settings")
       .update({
@@ -1038,7 +978,9 @@ async function toggleMaintenance(enabled){
       });
   }
 
-  if(result.error)return toast("Bakım ayarı kaydedilemedi: "+result.error.message);
+  if(result.error){
+    return toast("Bakım ayarı kaydedilemedi: "+result.error.message);
+  }
 
   toast(enabled?"Bakım modu açıldı.":"Bakım modu kapatıldı.");
   checkMaintenance();
@@ -1058,6 +1000,8 @@ async function checkMaintenance(){
   screen.style.display="flex";
 }
 
+/* ARAÇLAR */
+
 function toolFilter(){
   const th=document.getElementById("toolTH").value;
   showSection("bases");
@@ -1065,9 +1009,15 @@ function toolFilter(){
   renderBases();
 }
 
+/* OTURUM DURUMU */
+
 db.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT")isAdmin=false;
+  if(event==="SIGNED_OUT"){
+    isAdmin=false;
+  }
 });
+
+/* BAŞLANGIÇ */
 
 loadBases();
 </script>
