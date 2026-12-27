@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -6,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09090d">
 <title>COC BASE | Premium Base Collection</title>
-<meta name="description" content="Clash of Clans köy düzenlerini keşfet, incele ve favorilerine ekle.">
+<meta name="description" content="Clash of Clans köy düzenlerini keşfet, orduları incele ve favorilerine ekle.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
   --bg:#09090d;
@@ -15,6 +15,7 @@
   --panel2:#191b26;
   --red:#ff3048;
   --red2:#bd102d;
+  --blue:#3989ff;
   --text:#f7f7fb;
   --muted:#9295a5;
   --line:#292b38;
@@ -22,173 +23,318 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--text);
+  margin:0;
+  padding-bottom:90px;
+  background:var(--bg);
+  color:var(--text);
   font-family:Inter,system-ui,-apple-system,sans-serif;
 }
 button,input,select,textarea{font:inherit}
 button{
-  cursor:pointer;border:0;border-radius:11px;padding:11px 16px;
+  cursor:pointer;
+  border:0;
+  border-radius:11px;
+  padding:11px 16px;
   background:linear-gradient(135deg,var(--red),var(--red2));
-  color:white;font-weight:800;transition:.2s;
+  color:white;
+  font-weight:800;
 }
-button:hover{filter:brightness(1.15);transform:translateY(-1px)}
-button.secondary{background:#20222d;border:1px solid #373949}
-button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{
+  background:#20222d;
+  border:1px solid #373949;
+}
 input,select,textarea{
-  width:100%;padding:12px 13px;border-radius:11px;
-  border:1px solid var(--line);background:#0d0e14;color:white;
-  outline:none;margin:6px 0 13px;
+  width:100%;
+  padding:12px;
+  border-radius:11px;
+  border:1px solid var(--line);
+  background:#0d0e14;
+  color:white;
+  margin:6px 0 13px;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--red)}
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:90px}
 header{
-  position:sticky;top:0;z-index:20;
-  background:#0c0d13ed;backdrop-filter:blur(16px);
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#0c0d13ed;
+  backdrop-filter:blur(16px);
   border-bottom:1px solid #ffffff12;
 }
 .header-inner{
-  max-width:1250px;margin:auto;padding:14px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  max-width:1250px;
+  margin:auto;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
-.logo{font-size:25px;font-weight:1000;letter-spacing:1.5px}
+.logo{font-size:24px;font-weight:1000;letter-spacing:1px}
 .logo span{color:var(--red)}
-.header-right{display:flex;align-items:center;gap:9px}
-.container{max-width:1250px;margin:auto;padding:20px}
+.container{max-width:1250px;margin:auto;padding:18px}
 .hero{
-  position:relative;overflow:hidden;padding:38px 30px;
-  border:1px solid #ff30484d;border-radius:23px;
-  background:radial-gradient(ellipse at 85% 50%,#681528 0%,transparent 45%),
-  linear-gradient(110deg,#151019,#21101a 65%,#350d1b);
-  box-shadow:0 20px 55px #0007;
+  padding:35px 25px;
+  border:1px solid #ff30484d;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 85% 50%,#681528 0%,transparent 45%),
+    linear-gradient(110deg,#151019,#21101a 65%,#350d1b);
 }
-.hero:after{
-  content:"COC";position:absolute;right:15px;bottom:-65px;
-  font-size:175px;font-weight:1000;color:#ffffff09;
-}
-.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 13px;max-width:650px}
-.hero p{color:#c2c3ce;max-width:570px;line-height:1.7}
-.hero button{position:relative;z-index:1}
-.stats{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0;
-}
+.hero h1{font-size:clamp(29px,5vw,48px);margin:0 0 12px}
+.hero p{color:#c2c3ce;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
 .stat{
   background:linear-gradient(145deg,#191b27,#101118);
-  border:1px solid var(--line);border-radius:16px;padding:17px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:14px;
 }
 .stat small{color:var(--muted)}
-.stat strong{display:block;font-size:27px;color:var(--red);margin-top:5px}
-.nav{
-  display:flex;gap:8px;overflow-x:auto;padding:10px;
-  background:#11121a;border:1px solid var(--line);
-  border-radius:15px;margin:18px 0;
-}
-.nav button{
-  white-space:nowrap;background:transparent;color:#aeb0bd;
-  border:1px solid transparent;box-shadow:none;
-}
-.nav button.active{background:var(--red);color:white}
+.stat strong{display:block;font-size:25px;color:var(--red);margin-top:5px}
 .section-title{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;margin:25px 0 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:24px 0 15px;
 }
-.section-title h2{margin:0;font-size:25px}
-.filters{
-  display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;
-  margin:15px 0;
-}
+.section-title h2{margin:0;font-size:23px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:9px;margin:15px 0}
 .filters input,.filters select{margin:0}
-.grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;
-}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .card{
-  overflow:hidden;background:var(--panel);
-  border:1px solid var(--line);border-radius:17px;
-  transition:.2s;min-width:0;
+  overflow:hidden;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
 }
-.card:hover{transform:translateY(-4px);border-color:#ff30487a}
 .card img{
-  display:block;width:100%;aspect-ratio:16/10;object-fit:cover;
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
   background:#1b1c25;
 }
-.card-body{padding:15px}
-.card h3{margin:0 0 7px;font-size:18px}
+.card-body{padding:14px}
+.card h3{margin:0 0 8px}
 .muted{color:var(--muted);font-size:13px}
 .pill{
-  display:inline-block;background:#29202a;color:#ff8290;
-  padding:4px 9px;border-radius:20px;font-size:12px;font-weight:800;
-  margin:3px 4px 3px 0;
+  display:inline-block;
+  background:#29202a;
+  color:#ff8290;
+  padding:4px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:800;
+  margin:3px;
 }
 .card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.card-actions button{flex:1;min-width:90px}
-.heart{background:#25202a;border:1px solid #49303b}
+.card-actions button{flex:1}
 .empty{
-  padding:35px 15px;text-align:center;color:var(--muted);
-  background:var(--panel);border:1px dashed var(--line);border-radius:15px;
+  padding:30px 15px;
+  text-align:center;
+  color:var(--muted);
+  background:var(--panel);
+  border:1px dashed var(--line);
+  border-radius:15px;
 }
 .panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:17px;padding:19px;margin:15px 0;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:17px;
+  margin:13px 0;
 }
 .hidden{display:none!important}
+
+/* ALT MENÜ */
+.bottom-nav{
+  position:fixed;
+  z-index:40;
+  bottom:0;
+  left:0;
+  right:0;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  background:#101119f5;
+  border-top:1px solid #343644;
+  padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+  backdrop-filter:blur(15px);
+}
+.bottom-nav button{
+  background:transparent;
+  color:#9295a5;
+  border:0;
+  border-radius:10px;
+  padding:7px 2px;
+  font-size:11px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.bottom-nav button .nav-icon{font-size:21px}
+.bottom-nav button.active{
+  color:#62a5ff;
+  background:#182b49;
+}
+
+/* ORDU TASARIMI */
+.game-tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  margin:15px 0;
+}
+.game-tabs button{
+  white-space:nowrap;
+  background:#25202a;
+  border:1px solid #514052;
+}
+.game-tabs button.active{background:#3989ff}
+.army-card{
+  background:linear-gradient(145deg,#49301d,#24180f);
+  border:2px solid #80532d;
+  border-radius:14px;
+  overflow:hidden;
+  margin:15px 0;
+}
+.army-heading{
+  background:linear-gradient(90deg,#367e29,#65ad35);
+  color:white;
+  font-weight:900;
+  padding:12px;
+}
+.army-content{padding:14px}
+.troop-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  margin:12px 0;
+}
+.troop{
+  background:#241b16;
+  border:1px solid #795331;
+  border-radius:9px;
+  padding:9px 3px;
+  text-align:center;
+  font-size:12px;
+}
+.troop .troop-icon{font-size:24px;display:block;margin-bottom:5px}
+.army-actions{display:flex;gap:8px;flex-wrap:wrap}
+.army-actions button{flex:1}
+
+/* HABER VE ETKİNLİK */
+.news-card,.event-card{
+  background:linear-gradient(145deg,#33251b,#17131a);
+  border:2px solid #76502e;
+  border-radius:15px;
+  overflow:hidden;
+  margin:14px 0;
+}
+.news-card img,.event-card img{
+  width:100%;
+  max-height:220px;
+  object-fit:cover;
+}
+.news-content,.event-content{padding:15px}
+.event-card{
+  display:grid;
+  grid-template-columns:115px 1fr;
+}
+.event-card img{height:100%;min-height:145px}
+.event-content h3,.news-content h3{margin:0 0 8px}
+.green-button{
+  background:linear-gradient(#73bd3b,#347d23);
+  border:1px solid #9bdc62;
+}
+.progress{
+  height:9px;
+  background:#171717;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress span{display:block;height:100%;background:#77c943;width:50%}
+
 .modal{
-  position:fixed;inset:0;z-index:50;background:#000c;
-  display:none;align-items:center;justify-content:center;padding:15px;
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:#000c;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
 }
 .modal.show{display:flex}
 .modal-box{
-  width:min(620px,100%);max-height:90vh;overflow:auto;
-  background:#14151e;border:1px solid #383b4b;border-radius:19px;padding:20px;
+  width:min(620px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#14151e;
+  border:1px solid #383b4b;
+  border-radius:18px;
+  padding:18px;
 }
 .modal-head{display:flex;justify-content:space-between;align-items:center}
-.modal-head h2{margin:0}
-.close{background:#282a35;padding:8px 12px}
+.close{background:#282a35}
 .review{padding:12px 0;border-bottom:1px solid var(--line)}
 .stars{color:var(--gold);letter-spacing:2px}
-footer{
-  border-top:1px solid var(--line);margin-top:45px;
-  padding:25px;text-align:center;color:var(--muted);font-size:13px;
-}
 #toast{
-  position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
-  background:#20232d;border:1px solid #45495a;border-radius:12px;
-  padding:12px 18px;z-index:100;display:none;max-width:90%;
+  position:fixed;
+  bottom:100px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#20232d;
+  border:1px solid #45495a;
+  border-radius:12px;
+  padding:12px 18px;
+  z-index:100;
+  display:none;
+  max-width:90%;
+}
+footer{
+  border-top:1px solid var(--line);
+  margin-top:40px;
+  padding:20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
 }
 @media(max-width:850px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
-  .container{padding:13px}
-  .header-inner{padding:12px}
-  .logo{font-size:21px}
-  .hero{padding:27px 20px}
-  .hero:after{font-size:110px;bottom:-35px}
-  .stats{gap:8px}
-  .stat{padding:12px}
-  .stat strong{font-size:21px}
-  .stat small{font-size:11px}
+  .container{padding:12px}
+  .stats{gap:7px}
+  .stat{padding:10px}
+  .stat strong{font-size:20px}
+  .stat small{font-size:10px}
   .grid{grid-template-columns:1fr}
   .filters{grid-template-columns:1fr 1fr}
   .filters input{grid-column:1/-1}
-  .section-title h2{font-size:21px}
+  .troop-grid{grid-template-columns:repeat(4,1fr)}
+  .event-card{grid-template-columns:95px 1fr}
+  .event-content{padding:10px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
   <div class="header-inner">
     <div class="logo">COC <span>BASE</span></div>
-    <div class="header-right">
-      <button class="secondary" onclick="showSection('favorites')">♥ Favoriler</button>
-      <button onclick="openAdmin()">Admin</button>
-    </div>
+    <button onclick="openAdmin()">Admin</button>
   </div>
 </header>
 
 <main class="container">
+
+<!-- KÖY DÜZENLERİ -->
+<section id="basesSection">
   <section class="hero">
     <h1>Köyünü güçlendir.<br><span style="color:#ff4058">En iyi düzeni keşfet.</span></h1>
-    <p>Clash of Clans köy düzenlerini keşfet, karşılaştır, favorilerine ekle ve oyununda kullan.</p>
+    <p>Clash of Clans köy düzenlerini keşfet, karşılaştır ve oyununda kullan.</p>
     <button onclick="document.getElementById('baseSection').scrollIntoView({behavior:'smooth'})">Düzenleri Keşfet</button>
   </section>
 
@@ -198,27 +344,13 @@ footer{
     <div class="stat"><small>Favorilerim</small><strong id="totalFavorites">0</strong></div>
   </section>
 
-  <nav class="nav">
-    <button class="active" onclick="showSection('bases',this)">Düzenler</button>
-    <button onclick="showSection('favorites',this)">♥ Favorilerim</button>
-    <button onclick="showSection('armies',this)">Ordular</button>
-    <button onclick="showSection('builder',this)">İnşaatçı Üssü</button>
-    <button onclick="showSection('announcements',this)">Duyurular</button>
-    <button onclick="showSection('guides',this)">Rehber</button>
-  </nav>
-
   <section id="baseSection">
-    <div class="section-title">
-      <h2>⚔ Köy Düzenleri</h2>
-      <span class="muted">COC BASE COLLECTION</span>
-    </div>
+    <div class="section-title"><h2>⚔ Köy Düzenleri</h2></div>
     <div class="filters">
       <input id="search" placeholder="Düzen ara..." oninput="renderBases()">
       <select id="thFilter" onchange="renderBases()">
         <option value="">Tüm Belediye Binaları</option>
-        <script>
-          for(let i=1;i<=19;i++)document.write(`<option value="${i}">TH ${i}</option>`);
-        </script>
+        <script>for(let i=1;i<=19;i++)document.write(`<option value="${i}">TH ${i}</option>`)</script>
       </select>
       <select id="categoryFilter" onchange="renderBases()">
         <option value="">Tüm Kategoriler</option>
@@ -233,89 +365,149 @@ footer{
     </div>
     <div id="baseGrid" class="grid"><div class="empty">Düzenler yükleniyor...</div></div>
   </section>
+</section>
 
-  <section id="favoriteSection" class="hidden">
-    <div class="section-title"><h2>♥ Favorilerim</h2></div>
-    <div id="favoriteGrid" class="grid"></div>
-  </section>
+<!-- ORDULAR -->
+<section id="armiesSection" class="hidden">
+  <div class="section-title"><h2>⚔ Ordular</h2></div>
+  <div class="game-tabs">
+    <button class="active" onclick="armyTab('my',this)">Ordum</button>
+    <button onclick="armyTab('saved',this)">Kaydedilen Setler</button>
+    <button onclick="armyTab('recipes',this)">Ordu Tarifleri</button>
+  </div>
+  <div id="armyContent">
+    <div class="empty">Ordular yükleniyor...</div>
+  </div>
+</section>
 
-  <section id="armySection" class="hidden">
-    <div class="section-title"><h2>⚔ Ordular</h2></div>
-    <div id="armyGrid" class="grid"></div>
-  </section>
+<!-- İPUÇLARI / HABERLER / ETKİNLİKLER -->
+<section id="tipsSection" class="hidden">
+  <div class="section-title"><h2>⭐ İpuçları ve Haberler</h2></div>
+  <div class="game-tabs">
+    <button class="active" onclick="tipsTab('guides',this)">Rehber</button>
+    <button onclick="tipsTab('news',this)">Haberler</button>
+    <button onclick="tipsTab('events',this)">Etkinlikler</button>
+  </div>
+  <div id="tipsContent"></div>
+</section>
 
-  <section id="builderSection" class="hidden">
-    <div class="section-title"><h2>🏰 İnşaatçı Üssü</h2></div>
-    <p class="muted">İnşaatçı üssü düzenleri için ayrı koleksiyon alanı.</p>
-    <div id="builderGrid" class="grid"></div>
-  </section>
+<!-- ARAÇLAR -->
+<section id="toolsSection" class="hidden">
+  <div class="section-title"><h2>🛠 Araçlar</h2></div>
+  <div class="panel">
+    <h3>Belediye Binası Seçici</h3>
+    <p class="muted">Belediye binası seviyeni seçerek uygun düzenleri filtreleyebilirsin.</p>
+    <select id="toolTH" onchange="toolFilter()">
+      <option value="">Belediye binası seç</option>
+      <script>for(let i=1;i<=19;i++)document.write(`<option value="${i}">TH ${i}</option>`)</script>
+    </select>
+    <button onclick="toolFilter()">Düzenleri Göster</button>
+  </div>
+  <div class="panel">
+    <h3>Ordu Planlama</h3>
+    <p class="muted">Saldırı öncesinde birliklerini ve büyülerini planla.</p>
+    <button onclick="showSection('armies')">Ordulara Git</button>
+  </div>
+</section>
 
-  <section id="announcementSection" class="hidden">
-    <div class="section-title"><h2>📢 Duyurular</h2></div>
-    <div id="announcementList"></div>
-  </section>
+<!-- KURALLAR -->
+<section id="termsSection" class="hidden">
+  <div class="section-title"><h2>📖 Kullanım Şartları</h2></div>
+  <div class="panel">
+    <h3>COC BASE Kullanım Kuralları</h3>
+    <p class="muted">Paylaşılan düzenleri kendi oyununda kullanabilirsin.</p>
+    <p class="muted">Yorumlarda saygılı bir dil kullanılması gerekir.</p>
+    <p class="muted">Uygunsuz içerikler yönetim tarafından kaldırılabilir.</p>
+    <p class="muted">COC BASE, Supercell ile bağlantılı resmî bir hizmet değildir.</p>
+  </div>
+</section>
 
-  <section id="guideSection" class="hidden">
-    <div class="section-title"><h2>📚 Rehber Merkezi</h2></div>
-    <div class="panel">
-      <h3>Belediye Binası Rehberi</h3>
-      <p class="muted">Belediye binası seviyene uygun düzenleri seç. Savunma binalarını, tuzaklarını ve kaynak depolarını dengeli yerleştir.</p>
-    </div>
-    <div class="panel">
-      <h3>Ordu Rehberi</h3>
-      <p class="muted">Saldırı ordunu hedefe göre seç. Kupa, savaş ve kaynak saldırıları için farklı birlik kombinasyonları kullan.</p>
-    </div>
-    <div class="panel">
-      <h3>Duvar ve Kaynak Planlama</h3>
-      <p class="muted">Yükseltmelerini önceliklendir ve kaynaklarını planlı kullan. Hesaplayıcılar sonraki geliştirme aşamasında eklenecek.</p>
-    </div>
-  </section>
+<!-- FAVORİLER -->
+<section id="favoritesSection" class="hidden">
+  <div class="section-title"><h2>♥ Favorilerim</h2></div>
+  <div id="favoriteGrid" class="grid"></div>
+</section>
 
-  <section id="adminSection" class="hidden">
-    <div class="section-title"><h2>🛡 Admin Kontrol Merkezi</h2></div>
-    <div class="panel">
-      <h3>Yeni Düzen Ekle</h3>
-      <label>Düzen adı</label><input id="newTitle" placeholder="Örn: TH17 Savaş Düzeni">
-      <label>Belediye binası</label>
-      <select id="newTH">
-        <script>for(let i=1;i<=19;i++)document.write(`<option value="${i}">TH ${i}</option>`);</script>
-      </select>
-      <label>Kategori</label>
-      <select id="newCategory">
-        <option>Savaş</option><option>Kupa</option><option>Farm</option>
-        <option>Anti 3 Yıldız</option><option>Trol</option>
-      </select>
-      <label>Görsel URL</label><input id="newImage" placeholder="https://...">
-      <label>Clash düzen bağlantısı</label><input id="newShare" placeholder="https://link.clashofclans.com/...">
-      <label>Açıklama</label><textarea id="newDescription"></textarea>
-      <button onclick="addBase()">Düzeni Yayınla</button>
-    </div>
-    <div class="panel">
-      <h3>Bakım Modu</h3>
-      <p class="muted">Bakım modu açıkken ziyaretçiler site içeriğini göremez.</p>
-      <input id="maintenanceMessage" placeholder="Bakım açıklaması">
-      <button onclick="toggleMaintenance(true)">Bakımı Aç</button>
-      <button class="secondary" onclick="toggleMaintenance(false)">Bakımı Kapat</button>
-    </div>
-    <div class="panel">
-      <h3>Yeni Duyuru</h3>
-      <input id="announcementTitle" placeholder="Duyuru başlığı">
-      <textarea id="announcementContent" placeholder="Duyuru metni"></textarea>
-      <button onclick="addAnnouncement()">Duyuruyu Yayınla</button>
-    </div>
-  </section>
+<!-- DUYURULAR -->
+<section id="announcementsSection" class="hidden">
+  <div class="section-title"><h2>📢 Duyurular</h2></div>
+  <div id="announcementList"></div>
+</section>
+
+<!-- ADMIN PANELİ -->
+<section id="adminSection" class="hidden">
+  <div class="section-title"><h2>🛡 Admin Kontrol Merkezi</h2></div>
+
+  <div class="panel">
+    <h3>Yeni Düzen Ekle</h3>
+    <label>Düzen adı</label><input id="newTitle" placeholder="Örn: TH17 Savaş Düzeni">
+    <label>Belediye binası</label>
+    <select id="newTH">
+      <script>for(let i=1;i<=19;i++)document.write(`<option value="${i}">TH ${i}</option>`)</script>
+    </select>
+    <label>Kategori</label>
+    <select id="newCategory">
+      <option>Savaş</option><option>Kupa</option><option>Farm</option>
+      <option>Anti 3 Yıldız</option><option>Trol</option>
+    </select>
+    <label>Görsel URL</label><input id="newImage" placeholder="https://...">
+    <label>Clash düzen bağlantısı</label><input id="newShare" placeholder="https://link.clashofclans.com/...">
+    <label>Açıklama</label><textarea id="newDescription"></textarea>
+    <button onclick="addBase()">Düzeni Yayınla</button>
+  </div>
+
+  <div class="panel">
+    <h3>Bakım Modu</h3>
+    <input id="maintenanceMessage" placeholder="Bakım açıklaması">
+    <button onclick="toggleMaintenance(true)">Bakımı Aç</button>
+    <button class="secondary" onclick="toggleMaintenance(false)">Bakımı Kapat</button>
+  </div>
+
+  <div class="panel">
+    <h3>Yeni Duyuru</h3>
+    <input id="announcementTitle" placeholder="Duyuru başlığı">
+    <textarea id="announcementContent" placeholder="Duyuru metni"></textarea>
+    <button onclick="addAnnouncement()">Duyuruyu Yayınla</button>
+  </div>
+</section>
+
 </main>
+
+<!-- ALT SABİT MENÜ -->
+<nav class="bottom-nav">
+  <button class="active" onclick="showSection('bases',this)">
+    <span class="nav-icon">🏰</span>Copy Bases
+  </button>
+  <button onclick="showSection('armies',this)">
+    <span class="nav-icon">⚔️</span>Armies
+  </button>
+  <button onclick="showSection('tips',this)">
+    <span class="nav-icon">⭐</span>Tips
+  </button>
+  <button onclick="showSection('tools',this)">
+    <span class="nav-icon">🛠️</span>Tools
+  </button>
+  <button onclick="showSection('terms',this)">
+    <span class="nav-icon">📖</span>Terms
+  </button>
+</nav>
 
 <div id="detailModal" class="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal-box">
-    <div class="modal-head"><h2 id="detailTitle">Düzen</h2><button class="close" onclick="closeModal()">✕</button></div>
+    <div class="modal-head">
+      <h2 id="detailTitle">Düzen</h2>
+      <button class="close" onclick="closeModal()">✕</button>
+    </div>
     <div id="detailContent"></div>
   </div>
 </div>
 
 <div id="adminModal" class="modal">
   <div class="modal-box">
-    <div class="modal-head"><h2>Admin Girişi</h2><button class="close" onclick="closeAdmin()">✕</button></div>
+    <div class="modal-head">
+      <h2>Admin Girişi</h2>
+      <button class="close" onclick="closeAdmin()">✕</button>
+    </div>
     <div id="loginArea">
       <label>E-posta</label><input id="adminEmail" type="email" autocomplete="username">
       <label>Şifre</label><input id="adminPassword" type="password" autocomplete="current-password">
@@ -326,7 +518,10 @@ footer{
 </div>
 
 <div id="maintenanceScreen" class="hidden" style="position:fixed;inset:0;z-index:200;background:#09090d;display:none;align-items:center;justify-content:center;text-align:center;padding:25px">
-  <div><h1 style="color:#ff3048">ŞU AN BAKIM VAR</h1><p id="maintenanceText">Sitemiz kısa süre sonra tekrar açılacak.</p></div>
+  <div>
+    <h1 style="color:#ff3048">ŞU AN BAKIM VAR</h1>
+    <p id="maintenanceText">Sitemiz kısa süre sonra tekrar açılacak.</p>
+  </div>
 </div>
 
 <div id="toast"></div>
@@ -338,7 +533,6 @@ const SUPABASE_KEY="sb_publishable_pRvPTfsGWt8bR-2z223QSw_oFP-ENfm";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let bases=[];
-let armies=[];
 let isAdmin=false;
 let currentVisitor=localStorage.getItem("coc_visitor_id");
 if(!currentVisitor){
@@ -349,160 +543,267 @@ let favorites=JSON.parse(localStorage.getItem("coc_favorites")||"[]");
 
 function toast(message){
   const el=document.getElementById("toast");
-  el.textContent=message;el.style.display="block";
+  el.textContent=message;
+  el.style.display="block";
   clearTimeout(window.toastTimer);
   window.toastTimer=setTimeout(()=>el.style.display="none",2600);
 }
+
 function showSection(name,button){
-  const sections=["baseSection","favoriteSection","armySection","builderSection","announcementSection","guideSection","adminSection"];
+  const sections=[
+    "basesSection","armiesSection","tipsSection","toolsSection",
+    "termsSection","favoritesSection","announcementsSection","adminSection"
+  ];
   sections.forEach(id=>document.getElementById(id).classList.add("hidden"));
-  const map={bases:"baseSection",favorites:"favoriteSection",armies:"armySection",builder:"builderSection",announcements:"announcementSection",guides:"guideSection",admin:"adminSection"};
+
+  const map={
+    bases:"basesSection",
+    armies:"armiesSection",
+    tips:"tipsSection",
+    tools:"toolsSection",
+    terms:"termsSection",
+    favorites:"favoritesSection",
+    announcements:"announcementsSection",
+    admin:"adminSection"
+  };
+
   document.getElementById(map[name]).classList.remove("hidden");
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-  if(button)button.classList.add("active");
+
+  document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
+  if(button && button.closest(".bottom-nav"))button.classList.add("active");
+
   if(name==="favorites")renderFavorites();
-  if(name==="armies")loadArmies("main");
-  if(name==="builder")loadArmies("builder");
+  if(name==="armies")loadArmies("my");
+  if(name==="tips")tipsTab("guides");
   if(name==="announcements")loadAnnouncements();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function openAdmin(){document.getElementById("adminModal").classList.add("show")}
 function closeAdmin(){document.getElementById("adminModal").classList.remove("show")}
 function closeModal(){document.getElementById("detailModal").classList.remove("show")}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function escapeAttr(value){return escapeHTML(value).replace(/`/g,"&#96;")}
 
 async function loadBases(){
   const {data,error}=await db.from("coc_bases").select("*").order("created_at",{ascending:false});
   if(error){toast("Düzenler yüklenemedi: "+error.message);return}
   bases=data||[];
-  await renderBases();
+  renderBases();
   updateStats();
   checkMaintenance();
 }
+
 async function getLikes(baseId){
-  const {count}=await db.from("coc_base_likes").select("*",{count:"exact",head:true}).eq("base_id",baseId);
+  const {count}=await db.from("coc_base_likes")
+    .select("*",{count:"exact",head:true})
+    .eq("base_id",baseId);
   return count||0;
 }
+
 async function renderBases(){
   const search=(document.getElementById("search").value||"").toLowerCase();
   const th=document.getElementById("thFilter").value;
   const cat=document.getElementById("categoryFilter").value;
   const sort=document.getElementById("sortFilter").value;
-  let list=bases.filter(b=>(!search||(b.title||"").toLowerCase().includes(search))&&(!th||String(b.town_hall)===th)&&(!cat||b.category===cat));
+
+  let list=bases.filter(b=>
+    (!search||(b.title||"").toLowerCase().includes(search)) &&
+    (!th||String(b.town_hall)===th) &&
+    (!cat||b.category===cat)
+  );
+
   if(sort==="old")list.reverse();
+
   if(sort==="popular"){
     const counts=await Promise.all(list.map(b=>getLikes(b.id)));
-    list=list.map((b,i)=>({...b,_likes:counts[i]})).sort((a,b)=>b._likes-a._likes);
+    list=list.map((b,i)=>({...b,_likes:counts[i]}))
+      .sort((a,b)=>b._likes-a._likes);
   }
+
   const grid=document.getElementById("baseGrid");
-  if(!list.length){grid.innerHTML='<div class="empty">Henüz bu filtrede düzen yok.</div>';return}
-  grid.innerHTML=list.map(b=>baseCard(b)).join("");
+  if(!list.length){
+    grid.innerHTML='<div class="empty">Henüz bu filtrede düzen yok.</div>';
+    return;
+  }
+
+  grid.innerHTML=list.map(baseCard).join("");
+
   const counts=await Promise.all(list.map(b=>getLikes(b.id)));
   list.forEach((b,i)=>{
     const el=document.querySelector(`[data-likes="${b.id}"]`);
     if(el)el.textContent=counts[i];
   });
 }
+
 function baseCard(b){
-  const safeTitle=escapeHTML(b.title||"İsimsiz düzen");
+  const title=escapeHTML(b.title||"İsimsiz düzen");
   const image=b.image_url||"";
   const liked=favorites.includes(b.id);
+
   return `<article class="card">
-    <img src="${escapeAttr(image)}" alt="${safeTitle}" loading="lazy" onerror="this.style.display='none'">
+    ${image?`<img src="${escapeAttr(image)}" alt="${title}" loading="lazy">`:""}
     <div class="card-body">
-      <span class="pill">TH ${b.town_hall||"?"}</span><span class="pill">${escapeHTML(b.category||"Diğer")}</span>
-      <h3>${safeTitle}</h3>
+      <span class="pill">TH ${escapeHTML(b.town_hall||"?")}</span>
+      <span class="pill">${escapeHTML(b.category||"Diğer")}</span>
+      <h3>${title}</h3>
       <div class="muted">${escapeHTML(b.description||"")}</div>
-      <div class="muted" style="margin-top:8px">♥ <span data-likes="${b.id}">...</span> beğeni</div>
+      <div class="muted" style="margin-top:8px">♥ <span data-likes="${escapeAttr(b.id)}">...</span> beğeni</div>
       <div class="card-actions">
-        <button onclick="openDetail('${b.id}')">İncele</button>
-        <button class="heart" onclick="toggleFavorite('${b.id}')">${liked?"♥ Kaydedildi":"♡ Favori"}</button>
+        <button onclick="openDetail('${escapeAttr(b.id)}')">İncele</button>
+        <button class="secondary" onclick="toggleFavorite('${escapeAttr(b.id)}')">${liked?"♥ Kaydedildi":"♡ Favori"}</button>
       </div>
-    </div></article>`;
+    </div>
+  </article>`;
 }
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function escapeAttr(value){return escapeHTML(value).replace(/`/g,"&#96;")}
+
 function toggleFavorite(id){
-  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+  favorites=favorites.includes(id)
+    ?favorites.filter(x=>x!==id)
+    :[...favorites,id];
   localStorage.setItem("coc_favorites",JSON.stringify(favorites));
-  updateStats();renderBases();renderFavorites();
+  updateStats();
+  renderBases();
+  renderFavorites();
 }
+
 function renderFavorites(){
   const list=bases.filter(b=>favorites.includes(b.id));
-  document.getElementById("favoriteGrid").innerHTML=list.length?list.map(baseCard).join(""):'<div class="empty">Henüz favori düzen eklemedin.</div>';
+  document.getElementById("favoriteGrid").innerHTML=list.length
+    ?list.map(baseCard).join("")
+    :'<div class="empty">Henüz favori düzen eklemedin.</div>';
 }
+
 async function updateStats(){
   document.getElementById("totalBases").textContent=bases.length;
   document.getElementById("totalFavorites").textContent=favorites.length;
   const counts=await Promise.all(bases.map(b=>getLikes(b.id)));
   document.getElementById("totalLikes").textContent=counts.reduce((a,b)=>a+b,0);
 }
+
 async function openDetail(id){
-  const b=bases.find(x=>x.id===id);if(!b)return;
+  const b=bases.find(x=>x.id===id);
+  if(!b)return;
+
   document.getElementById("detailTitle").textContent=b.title||"Düzen";
   document.getElementById("detailContent").innerHTML=`
     ${b.image_url?`<img src="${escapeAttr(b.image_url)}" style="width:100%;border-radius:12px">`:""}
-    <p><span class="pill">TH ${b.town_hall}</span><span class="pill">${escapeHTML(b.category)}</span></p>
+    <p><span class="pill">TH ${escapeHTML(b.town_hall)}</span>
+    <span class="pill">${escapeHTML(b.category)}</span></p>
     <p>${escapeHTML(b.description||"")}</p>
-    <button onclick="likeBase('${b.id}')">♥ Beğen</button>
+    <button onclick="likeBase('${escapeAttr(b.id)}')">♥ Beğen</button>
     ${b.share_url?`<a href="${escapeAttr(b.share_url)}" target="_blank" rel="noopener"><button>Oyunda Aç</button></a>`:""}
     <hr style="border-color:#292b38;margin:20px 0">
     <h3>Değerlendir ve yorum yap</h3>
-    <select id="reviewRating"><option value="5">★★★★★ - 5</option><option value="4">★★★★ - 4</option><option value="3">★★★ - 3</option><option value="2">★★ - 2</option><option value="1">★ - 1</option></select>
+    <select id="reviewRating">
+      <option value="5">★★★★★ - 5</option>
+      <option value="4">★★★★ - 4</option>
+      <option value="3">★★★ - 3</option>
+      <option value="2">★★ - 2</option>
+      <option value="1">★ - 1</option>
+    </select>
     <textarea id="reviewComment" maxlength="500" placeholder="Yorumunu yaz..."></textarea>
-    <button onclick="sendReview('${b.id}')">Gönder</button>
-    <div id="reviewList">Yorumlar yükleniyor...</div>`;
+    <button onclick="sendReview('${escapeAttr(b.id)}')">Gönder</button>
+    <div id="reviewList">Yorumlar yükleniyor...</div>
+  `;
   document.getElementById("detailModal").classList.add("show");
   loadReviews(id);
 }
+
 async function likeBase(id){
-  const {error}=await db.from("coc_base_likes").insert({base_id:id,visitor_id:currentVisitor});
-  if(error){toast(error.code==="23505"?"Bu düzeni zaten beğendin.":"Beğeni kaydedilemedi.");return}
+  const {error}=await db.from("coc_base_likes")
+    .insert({base_id:id,visitor_id:currentVisitor});
+  if(error){
+    toast(error.code==="23505"?"Bu düzeni zaten beğendin.":"Beğeni kaydedilemedi.");
+    return;
+  }
   toast("Beğenin kaydedildi!");
-  renderBases();updateStats();
+  renderBases();
+  updateStats();
 }
+
 async function sendReview(id){
   const rating=Number(document.getElementById("reviewRating").value);
   const comment=document.getElementById("reviewComment").value.trim();
-  if(!comment){toast("Lütfen yorum yaz.");return}
-  const {error}=await db.from("coc_base_reviews").insert({base_id:id,visitor_id:currentVisitor,rating,comment});
-  if(error){toast(error.code==="23505"?"Bu düzeni daha önce değerlendirdin.":"Yorum gönderilemedi.");return}
+  if(!comment)return toast("Lütfen yorum yaz.");
+
+  const {error}=await db.from("coc_base_reviews").insert({
+    base_id:id,visitor_id:currentVisitor,rating,comment
+  });
+
+  if(error){
+    toast(error.code==="23505"?"Bu düzeni daha önce değerlendirdin.":"Yorum gönderilemedi.");
+    return;
+  }
   toast("Yorumun gönderildi.");
   document.getElementById("reviewComment").value="";
   loadReviews(id);
 }
+
 async function loadReviews(id){
   const box=document.getElementById("reviewList");
-  const {data,error}=await db.from("coc_base_reviews").select("*").eq("base_id",id).order("created_at",{ascending:false});
-  if(error){box.innerHTML='<p class="muted">Yorumlar yüklenemedi.</p>';return}
+  const {data,error}=await db.from("coc_base_reviews")
+    .select("*").eq("base_id",id).order("created_at",{ascending:false});
+
+  if(error){
+    box.innerHTML='<p class="muted">Yorumlar yüklenemedi.</p>';
+    return;
+  }
+
   box.innerHTML=(data||[]).length?(data||[]).map(r=>`
     <div class="review">
       <div class="stars">${"★".repeat(r.rating||0)}${"☆".repeat(5-(r.rating||0))}</div>
       <p>${escapeHTML(r.comment||"")}</p>
       <small class="muted">${new Date(r.created_at).toLocaleDateString("tr-TR")}</small>
-      ${isAdmin?`<button class="secondary" onclick="deleteReview('${r.id}','${id}')">Yorumu Sil</button>`:""}
-    </div>`).join(""):'<p class="muted">Henüz yorum yok.</p>';
+      ${isAdmin?`<button class="secondary" onclick="deleteReview('${escapeAttr(r.id)}','${escapeAttr(id)}')">Yorumu Sil</button>`:""}
+    </div>
+  `).join(""):'<p class="muted">Henüz yorum yok.</p>';
 }
+
 async function deleteReview(id,baseId){
   if(!isAdmin||!confirm("Yorum silinsin mi?"))return;
   const {error}=await db.from("coc_base_reviews").delete().eq("id",id);
   if(error){toast(error.message);return}
-  loadReviews(baseId);toast("Yorum silindi.");
+  loadReviews(baseId);
+  toast("Yorum silindi.");
 }
+
+/* ADMIN GİRİŞİ: MEVCUT UID TABLOSU KONTROLÜ KORUNDU */
 async function adminLogin(){
   const email=document.getElementById("adminEmail").value.trim();
   const password=document.getElementById("adminPassword").value;
+
   const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error){toast("Giriş başarısız: "+error.message);return}
-  const {data:admin,error:adminError}=await db.from("coc_admins").select("user_id").eq("user_id",data.user.id).maybeSingle();
-  if(adminError||!admin){
-    await db.auth.signOut();toast("Bu hesap admin yetkisine sahip değil.");return;
+  if(error){
+    toast("Giriş başarısız: "+error.message);
+    return;
   }
-  isAdmin=true;closeAdmin();showSection("admin");
+
+  const {data:admin,error:adminError}=await db.from("coc_admins")
+    .select("user_id")
+    .eq("user_id",data.user.id)
+    .maybeSingle();
+
+  if(adminError||!admin){
+    await db.auth.signOut();
+    toast("Bu hesap admin yetkisine sahip değil.");
+    return;
+  }
+
+  isAdmin=true;
+  closeAdmin();
+  showSection("admin");
   toast("Admin girişi başarılı.");
 }
+
 async function addBase(){
   if(!isAdmin)return toast("Admin girişi gerekli.");
+
   const row={
     title:document.getElementById("newTitle").value.trim(),
     town_hall:Number(document.getElementById("newTH").value),
@@ -511,71 +812,263 @@ async function addBase(){
     share_url:document.getElementById("newShare").value.trim(),
     description:document.getElementById("newDescription").value.trim()
   };
+
   if(!row.title||!row.image_url)return toast("Düzen adı ve görsel URL gerekli.");
+
   const {error}=await db.from("coc_bases").insert(row);
   if(error){toast("Kaydedilemedi: "+error.message);return}
+
   toast("Düzen yayınlandı.");
-  ["newTitle","newImage","newShare","newDescription"].forEach(id=>document.getElementById(id).value="");
-  await loadBases();showSection("bases");
+  ["newTitle","newImage","newShare","newDescription"]
+    .forEach(id=>document.getElementById(id).value="");
+
+  await loadBases();
+  showSection("bases");
 }
+
+/* ORDU BÖLÜMÜ */
+function armyTab(tab,button){
+  document.querySelectorAll("#armiesSection .game-tabs button")
+    .forEach(b=>b.classList.remove("active"));
+  if(button)button.classList.add("active");
+
+  if(tab==="my")loadArmies("main");
+  if(tab==="saved")loadArmies("saved");
+  if(tab==="recipes")loadArmies("recipes");
+}
+
 async function loadArmies(type){
-  const grid=document.getElementById(type==="builder"?"builderGrid":"armyGrid");
-  grid.innerHTML='<div class="empty">Ordular yükleniyor...</div>';
-  const {data,error}=await db.from("coc_armies").select("*").eq("base_type",type).order("created_at",{ascending:false});
-  if(error){grid.innerHTML='<div class="empty">Ordu listesi yüklenemedi.</div>';return}
-  if(!data?.length){grid.innerHTML='<div class="empty">Henüz ordu eklenmemiş.</div>';return}
-  const troopResults=await Promise.all(data.map(a=>db.from("coc_army_troops").select("*").eq("army_id",a.id).order("sort_order")));
-  grid.innerHTML=data.map((a,i)=>`
-    <article class="card">
-      ${a.image_url?`<img src="${escapeAttr(a.image_url)}" alt="">`:""}
-      <div class="card-body">
-        <h3>${escapeHTML(a.title)}</h3>
-        <p class="muted">${escapeHTML(a.description||"")}</p>
-        ${(troopResults[i].data||[]).map(t=>`<p>${escapeHTML(t.troop_name)} × ${t.quantity}</p>`).join("")}
+  const box=document.getElementById("armyContent");
+  box.innerHTML='<div class="empty">Ordular yükleniyor...</div>';
+
+  if(type==="saved"||type==="recipes"){
+    type="main";
+  }
+
+  const {data,error}=await db.from("coc_armies")
+    .select("*").eq("base_type",type)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    box.innerHTML='<div class="empty">Ordu listesi yüklenemedi.</div>';
+    return;
+  }
+
+  if(!data?.length){
+    box.innerHTML='<div class="empty">Henüz ordu eklenmemiş.</div>';
+    return;
+  }
+
+  const troopResults=await Promise.all(data.map(a=>
+    db.from("coc_army_troops").select("*")
+      .eq("army_id",a.id).order("sort_order")
+  ));
+
+  box.innerHTML=data.map((a,i)=>`
+    <article class="army-card">
+      <div class="army-heading">${escapeHTML(a.title||"Ordu Seti")}</div>
+      <div class="army-content">
+        <p>${escapeHTML(a.description||"")}</p>
+        <div class="troop-grid">
+          ${(troopResults[i].data||[]).map(t=>`
+            <div class="troop">
+              <span class="troop-icon">⚔️</span>
+              ${escapeHTML(t.troop_name)}
+              <strong>× ${escapeHTML(t.quantity)}</strong>
+            </div>
+          `).join("")}
+        </div>
+        <div class="army-actions">
+          <button class="green-button" onclick="toast('Ordu seçildi.')">Kullan</button>
+          <button class="secondary" onclick="toast('Kaydetme özelliği sonraki aşamada eklenecek.')">Kaydet</button>
+          <button class="secondary" onclick="toast('Ordu kılavuzu')">Kılavuz</button>
+        </div>
       </div>
-    </article>`).join("");
+    </article>
+  `).join("");
 }
+
+/* İPUÇLARI, HABERLER VE ETKİNLİKLER */
+function tipsTab(tab,button){
+  document.querySelectorAll("#tipsSection .game-tabs button")
+    .forEach(b=>b.classList.remove("active"));
+  if(button)button.classList.add("active");
+
+  const box=document.getElementById("tipsContent");
+
+  if(tab==="guides"){
+    box.innerHTML=`
+      <div class="panel">
+        <h3>🏰 Belediye Binası Rehberi</h3>
+        <p class="muted">Belediye binası seviyene uygun düzenleri seç. Savunma binalarını, tuzaklarını ve kaynak depolarını dengeli yerleştir.</p>
+      </div>
+      <div class="panel">
+        <h3>⚔️ Ordu Rehberi</h3>
+        <p class="muted">Saldırı ordunu hedefe göre seç. Kupa, savaş ve kaynak saldırıları için farklı birlik kombinasyonları kullan.</p>
+      </div>
+      <div class="panel">
+        <h3>🛡️ Savunma Rehberi</h3>
+        <p class="muted">Savunma binalarını ve tuzaklarını köy düzenine uygun şekilde yerleştir.</p>
+      </div>`;
+  }
+
+  if(tab==="news"){
+    box.innerHTML='<div id="newsList"><div class="empty">Haberler yükleniyor...</div></div>';
+    loadNews();
+  }
+
+  if(tab==="events"){
+    box.innerHTML=`
+      <div class="section-title"><h3>🎯 Bugünün Etkinlikleri</h3></div>
+      <div id="eventList"><div class="empty">Etkinlikler yükleniyor...</div></div>`;
+    loadEvents();
+  }
+}
+
+async function loadNews(){
+  const box=document.getElementById("newsList");
+  const {data,error}=await db.from("coc_announcements")
+    .select("*").eq("published",true)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    box.innerHTML='<div class="empty">Haberler yüklenemedi.</div>';
+    return;
+  }
+
+  box.innerHTML=data?.length?data.map(a=>`
+    <article class="news-card">
+      <div class="news-content">
+        <span class="pill">COC BASE HABER</span>
+        <h3>${escapeHTML(a.title)}</h3>
+        <p class="muted">${escapeHTML(a.content)}</p>
+        <small class="muted">${new Date(a.created_at).toLocaleDateString("tr-TR")}</small>
+      </div>
+    </article>
+  `).join(""):'<div class="empty">Henüz haber yok.</div>';
+}
+
+async function loadEvents(){
+  const box=document.getElementById("eventList");
+  const {data,error}=await db.from("coc_announcements")
+    .select("*").eq("published",true)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    box.innerHTML='<div class="empty">Etkinlikler yüklenemedi.</div>';
+    return;
+  }
+
+  box.innerHTML=data?.length?data.map(a=>`
+    <article class="event-card">
+      <div style="display:flex;align-items:center;justify-content:center;background:#4b2e19;font-size:42px">🏆</div>
+      <div class="event-content">
+        <span class="pill">ETKİNLİK</span>
+        <h3>${escapeHTML(a.title)}</h3>
+        <p class="muted">${escapeHTML(a.content)}</p>
+        <div class="progress"><span></span></div>
+        <button class="green-button" onclick="toast('Etkinlik seçildi.')">Hadi!</button>
+      </div>
+    </article>
+  `).join(""):'<div class="empty">Henüz etkinlik yok.</div>';
+}
+
+/* DUYURULAR */
 async function loadAnnouncements(){
   const box=document.getElementById("announcementList");
-  const {data,error}=await db.from("coc_announcements").select("*").eq("published",true).order("created_at",{ascending:false});
-  if(error){box.innerHTML='<div class="empty">Duyurular yüklenemedi.</div>';return}
-  box.innerHTML=data?.length?data.map(a=>`<div class="panel"><h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.content)}</p><small class="muted">${new Date(a.created_at).toLocaleDateString("tr-TR")}</small></div>`).join(""):'<div class="empty">Henüz duyuru yok.</div>';
+  const {data,error}=await db.from("coc_announcements")
+    .select("*").eq("published",true)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    box.innerHTML='<div class="empty">Duyurular yüklenemedi.</div>';
+    return;
+  }
+
+  box.innerHTML=data?.length?data.map(a=>`
+    <div class="panel">
+      <h3>${escapeHTML(a.title)}</h3>
+      <p>${escapeHTML(a.content)}</p>
+      <small class="muted">${new Date(a.created_at).toLocaleDateString("tr-TR")}</small>
+    </div>
+  `).join(""):'<div class="empty">Henüz duyuru yok.</div>';
 }
+
 async function addAnnouncement(){
   if(!isAdmin)return;
+
   const title=document.getElementById("announcementTitle").value.trim();
   const content=document.getElementById("announcementContent").value.trim();
+
   if(!title||!content)return toast("Başlık ve metin gerekli.");
-  const {error}=await db.from("coc_announcements").insert({title,content,published:true});
+
+  const {error}=await db.from("coc_announcements")
+    .insert({title,content,published:true});
+
   if(error)return toast(error.message);
-  toast("Duyuru yayınlandı.");loadAnnouncements();
+
+  toast("Duyuru yayınlandı.");
+  loadAnnouncements();
 }
+
+/* BAKIM MODU */
 async function toggleMaintenance(enabled){
   if(!isAdmin)return;
-  const message=document.getElementById("maintenanceMessage").value.trim()||"Sitemiz kısa süre sonra tekrar açılacak.";
-  const {data,error}=await db.from("coc_site_settings").select("*").limit(1).maybeSingle();
+
+  const message=document.getElementById("maintenanceMessage").value.trim()
+    ||"Sitemiz kısa süre sonra tekrar açılacak.";
+
+  const {data,error}=await db.from("coc_site_settings")
+    .select("*").limit(1).maybeSingle();
+
   if(error)return toast("Ayarlar okunamadı: "+error.message);
+
   let result;
   if(data){
-    result=await db.from("coc_site_settings").update({maintenance_mode:enabled,maintenance_message:message}).eq("id",data.id);
+    result=await db.from("coc_site_settings")
+      .update({
+        maintenance_mode:enabled,
+        maintenance_message:message
+      }).eq("id",data.id);
   }else{
-    result=await db.from("coc_site_settings").insert({maintenance_mode:enabled,maintenance_message:message});
+    result=await db.from("coc_site_settings")
+      .insert({
+        maintenance_mode:enabled,
+        maintenance_message:message
+      });
   }
+
   if(result.error)return toast("Bakım ayarı kaydedilemedi: "+result.error.message);
+
   toast(enabled?"Bakım modu açıldı.":"Bakım modu kapatıldı.");
   checkMaintenance();
 }
+
 async function checkMaintenance(){
-  const {data,error}=await db.from("coc_site_settings").select("*").limit(1).maybeSingle();
-  if(error||!data||!data.maintenance_mode)return;
-  if(isAdmin)return;
-  document.getElementById("maintenanceText").textContent=data.maintenance_message||"Sitemiz kısa süre sonra tekrar açılacak.";
+  const {data,error}=await db.from("coc_site_settings")
+    .select("*").limit(1).maybeSingle();
+
+  if(error||!data||!data.maintenance_mode||isAdmin)return;
+
+  document.getElementById("maintenanceText").textContent=
+    data.maintenance_message||"Sitemiz kısa süre sonra tekrar açılacak.";
+
   const screen=document.getElementById("maintenanceScreen");
-  screen.classList.remove("hidden");screen.style.display="flex";
+  screen.classList.remove("hidden");
+  screen.style.display="flex";
 }
-db.auth.onAuthStateChange(async(event,session)=>{
+
+function toolFilter(){
+  const th=document.getElementById("toolTH").value;
+  showSection("bases");
+  document.getElementById("thFilter").value=th;
+  renderBases();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
   if(event==="SIGNED_OUT")isAdmin=false;
 });
+
 loadBases();
 </script>
 </body>
